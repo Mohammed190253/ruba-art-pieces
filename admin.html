@@ -277,15 +277,24 @@
                                 <h3 style="font-family: var(--font-heading); font-size: 1.5rem;">Live Homepage Hero Preview</h3>
                                 <span style="font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent-gold); font-weight:600;">Active Display</span>
                             </div>
-                            <p style="color: var(--text-muted); font-size: 0.82rem;">Real-time preview of the hero showcase section as visitors experience it on the homepage:</p>
+                            <p style="color: var(--text-muted); font-size: 0.82rem;">This is how the photo will look on the home page. Nothing changes on the website until you save.</p>
                             
-                            <div class="hero-preview-screen">
-                                <img id="heroPreviewImg" src="images/hero_luxury_interior.png" alt="Showcase Preview" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'">
-                                <div class="hero-preview-badge-overlay" id="heroPreviewBadgeOverlay" style="display:none;">
-                                    <div class="hero-preview-badge-title" id="heroPreviewBadgeTitle"></div>
-                                    <div class="hero-preview-badge-desc" id="heroPreviewBadgeDesc"></div>
-                                </div>
+                            <div class="framing-row">
+                                <button type="button" class="framing-btn" data-view="phone" aria-pressed="true">Phone</button>
+                                <button type="button" class="framing-btn" data-view="computer" aria-pressed="false">Computer</button>
                             </div>
+                            <div class="framing-frame" id="heroFrame" data-shape="phone" tabindex="0" role="group" aria-label="Hero photo position. Drag to move; arrow keys move, plus and minus zoom.">
+                                <img id="heroPreviewImg" src="images/hero_luxury_interior.png" alt="Hero photo preview" draggable="false">
+                                <div class="framing-title" id="heroFrameTitle">Timeless Art for Modern Interiors</div>
+                            </div>
+                            <div class="framing-row">
+                                <button type="button" class="framing-btn" id="heroZoomOut" aria-label="Zoom out">−</button>
+                                <input type="range" id="heroZoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom">
+                                <button type="button" class="framing-btn" id="heroZoomIn" aria-label="Zoom in">+</button>
+                                <span id="heroZoomValue">100%</span>
+                                <button type="button" class="framing-btn" id="heroReset">Reset</button>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.82rem;">Drag the photo to move it. Zoom in for more room to move. Set Phone and Computer separately, then press <strong>Save Hero Settings</strong>.</p>
 
                             <div class="hero-preview-text-block">
                                 <div class="hero-preview-tag" id="heroPreviewTag">Bespoke Contemporary Art</div>
@@ -603,6 +612,7 @@
     </footer>
     </div>
 
+    <script src="admin-framing.js"></script>
     <script>
         // ─────────────────────────────────────────────
         // SUPABASE INITIALIZATION
@@ -2098,6 +2108,7 @@
                 }
 
                 cachedHeroData = heroData;
+                window.heroFraming.set(settingsHero?.imageUrl === heroData.imageUrl ? settingsHero.framing : null);
 
                 // Populate form fields
                 if (document.getElementById('heroTagline')) document.getElementById('heroTagline').value = heroData.tagline || '';
@@ -2191,6 +2202,7 @@
                     description: document.getElementById('heroDescription').value.trim() || 'Original paintings and handcrafted resin artworks created to complement refined interiors.',
                     badgeTitle: document.getElementById('heroBadgeTitle').value.trim(),
                     badgeDesc: document.getElementById('heroBadgeDesc').value.trim(),
+                    framing: window.heroFraming.get(),
                     updated_at: new Date().toISOString()
                 };
 

@@ -3575,3 +3575,17 @@ img {
 .season-switch input:disabled ~ span { opacity: .5; }
 .season-card .primary-btn { min-height: 44px; }
 .season-card .hero-status-toast { justify-self: stretch; }
+
+/* hero photo framing */
+@font-face { font-family: Newsreader; src: url(assets/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+.framing-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.framing-btn { min-width: 44px; min-height: 44px; padding: 0 14px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid #8a8478; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.framing-btn[aria-pressed="true"] { background: #292725; border-color: #292725; color: #fff; }
+.framing-row input[type="range"] { flex: 1; min-width: 90px; min-height: 44px; accent-color: #7a6034; }
+.framing-frame { position: relative; overflow: hidden; margin-inline: auto; width: 100%; aspect-ratio: 1440 / 828; background: #faf9f6; border: 1px solid var(--border-subtle); container-type: inline-size; cursor: grab; touch-action: none; user-select: none; }
+.framing-frame[data-shape="phone"] { max-width: 250px; aspect-ratio: 390 / 844; }
+.framing-frame:active { cursor: grabbing; }
+.framing-frame img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.framing-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #faf9f6 0, #faf9f6 11%, rgb(250 249 246 / .93) 18%, rgb(250 249 246 / .72) 26%, rgb(250 249 246 / .38) 35%, rgb(250 249 246 / .12) 43%, rgb(250 249 246 / 0) 50%); }
+.framing-title { position: absolute; z-index: 1; left: 8.3cqw; bottom: 1.7cqw; max-width: 14ch; font: 400 5.8cqw/1.12 Newsreader, Georgia, serif; letter-spacing: -.012em; color: #292725; pointer-events: none; }
+.framing-frame[data-shape="phone"] .framing-title { left: 5.1cqw; bottom: 8cqw; font-size: 9cqw; }

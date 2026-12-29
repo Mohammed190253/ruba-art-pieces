@@ -326,3 +326,7 @@ dialog[open]::backdrop { opacity: 1; }
 .hero-title { color: var(--text); text-shadow: 0 0 18px var(--bg); padding-bottom: var(--s4); }
 .hero-intro { padding-top: var(--s4); }
 @media (max-width: 48rem) { .hero-title { padding-bottom: max(var(--s5), env(safe-area-inset-bottom)); } }
+
+/* where the photograph sits, as set in the admin panel (computer first, then phone) */
+.hero-art img { --x: var(--wx, 50%); --y: var(--wy, 40%); --z: var(--wz, 1); object-position: var(--x) var(--y); transform: scale(var(--z)); transform-origin: var(--x) var(--y); }
+@media (max-width: 48rem) { .hero-art img { --x: var(--px, 50%); --y: var(--py, 40%); --z: var(--pz, 1); } }

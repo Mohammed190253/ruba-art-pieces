@@ -13,16 +13,24 @@ async function savedRow(category) {
 const setText = (id, value) => { if (value) $(id).textContent = String(value).replace(/<[^>]*>/g, ''); };
 
 /* Swap only once the photo has downloaded, so visitors never see it half drawn */
-function showHeroImage(img, url, fallback) {
-  if (img.getAttribute('src') === url) return;
+function frameHero(img, framing) {
+  const within = (v, lo, hi, d) => Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d;
+  [['p', framing?.phone], ['w', framing?.computer]].forEach(([k, f]) => {
+    img.style.setProperty(`--${k}x`, `${within(f?.x, 0, 100, 50)}%`);
+    img.style.setProperty(`--${k}y`, `${within(f?.y, 0, 100, 40)}%`);
+    img.style.setProperty(`--${k}z`, within(f?.z, 1, 3, 1));
+  });
+}
+function showHeroImage(img, url, fallback, framing) {
+  if (img.getAttribute('src') === url) return frameHero(img, framing);
   const next = new Image();
-  next.onload = () => { img.removeAttribute('srcset'); img.alt = 'Featured photograph from Ruba Art Pieces'; img.src = url; };
+  next.onload = () => { img.removeAttribute('srcset'); frameHero(img, framing); img.alt = 'Featured photograph from Ruba Art Pieces'; img.src = url; };
   next.onerror = () => { try { localStorage.removeItem('hero-image'); } catch {} if (fallback) img.src = fallback; };
   next.src = url;
 }
 try {
   const remembered = localStorage.getItem('hero-image');
-  if (remembered) showHeroImage($('hero-img'), remembered);
+  if (remembered) showHeroImage($('hero-img'), remembered, null, parseJson(localStorage.getItem('hero-framing') || 'null'));
 } catch { /* private browsing */ }
 
 async function loadHero() {
@@ -44,8 +52,9 @@ async function loadHero() {
     const img = $('hero-img');
     const original = img.src;
     const url = imageUrl(hero.imageUrl);
-    showHeroImage(img, url, original);
-    try { localStorage.setItem('hero-image', url); } catch { /* private browsing */ }
+    const framing = s && s.imageUrl === hero.imageUrl ? s.framing : null;
+    showHeroImage(img, url, original, framing);
+    try { localStorage.setItem('hero-image', url); localStorage.setItem('hero-framing', JSON.stringify(framing || null)); } catch { /* private browsing */ }
   }
 }
 
