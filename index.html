@@ -1,1468 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruba Art Pieces | Contemporary Studio & Bespoke Creations</title>
-    
-    <!-- Meta Descriptions & SEO -->
-    <meta name="description" content="Original paintings and handcrafted resin artworks created to complement refined interiors. Statement contemporary art for high-end residential and commercial spaces.">
-    <meta name="keywords" content="luxury resin art, contemporary paintings, bespoke interior art, luxury art studio, statement artwork, architectural art">
-    
-    <link rel="stylesheet" href="style.css">
-    <link rel="preload" as="image" href="images/hero_luxury_interior.png">
-    
-    <!-- Google Fonts: Cormorant Garamond & Manrope -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Supabase JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ruba Art Pieces | Original paintings from Amman</title>
+  <meta name="description" content="Original paintings by Ruba in Amman, Jordan. See the work, ask about a piece on WhatsApp, or commission a painting for your wall.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:title" content="Ruba Art Pieces | Original paintings from Amman">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mohammed190253.github.io/ruba-art-pieces/assets/img/peony.webp">
 </head>
-<body>
-    <div class="cursor-glow" id="cursor-glow"></div>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="wrap">
+    <a class="brand" href="index.html"><i data-icon="bloom"></i>Ruba Art Pieces</a>
+    <nav class="nav" aria-label="Main"><a href="gallery.html">Collections</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#contact">Contact</a><a class="btn" href="https://wa.me/962790692555?text=Hello%20Ruba%2C%20I%20have%20a%20question%20about%20your%20paintings." target="_blank" rel="noopener"><i data-icon="chat"></i>WhatsApp</a></nav>
+    <button type="button" class="icon-btn menu-btn" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><i data-icon="menu"></i></button>
+  </div></header>
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button type="button" class="icon-btn" data-close aria-label="Close menu"><i data-icon="close"></i></button>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="gallery.html">Collections</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-primary" href="https://wa.me/962790692555?text=Hello%20Ruba%2C%20I%20have%20a%20question%20about%20your%20paintings." target="_blank" rel="noopener"><i data-icon="chat"></i>Message on WhatsApp</a>
+  </dialog>
+  <main id="main">
+    <!-- Studio Moments is switched off for now. To bring it back: remove "hidden" here and set SHOW_STORIES = true in home.js -->
+    <section class="stories" aria-labelledby="stories-title" hidden><div class="wrap">
+      <h2 id="stories-title">From the studio</h2>
+      <div class="stories-track" id="stories-track"></div>
+    </div></section>
 
+    <section class="hero">
+      <div class="hero-art">
+        <img src="assets/img/peony.webp" srcset="assets/img/peony-s.webp 480w, assets/img/peony.webp 1048w" sizes="(max-width: 48rem) 170vw, 100vw" width="1048" height="1228" alt="Painting of large pink peonies on deep blue" id="hero-img" fetchpriority="high">
+      </div>
+      <div class="hero-title wrap">
+        <h1 id="hero-title">Timeless Art for Modern Interiors</h1>
+      </div>
+    </section>
 
-    <!-- Transparent Luxury Header (Overlaid over Full-Bleed Hero) -->
-    <header class="main-header header-overlay" id="header">
-        <div class="container header-container">
-            <div class="header-logo" id="site-logo">
-                <a href="index.html" ondblclick="window.location.href='admin.html'; return false;">
-                    <span class="brand-title">RUBA ART PIECES</span>
-                    <span class="sub-logo">Contemporary Studio & Bespoke Creations</span>
-                </a>
-            </div>
-            <nav class="main-nav" id="main-nav">
-                <a href="index.html" class="active">Home</a>
-                <a href="gallery.html">Collections</a>
-                <a href="#commissions">Commissions</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <!-- Mobile Menu Toggle Button -->
-            <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation Menu" onclick="toggleMobileNav()">
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-            </button>
-        </div>
-    </header>
+    <section class="hero-intro" aria-label="About the studio's work"><div class="wrap">
+      <p class="hero-tag" id="hero-tag">Bespoke Contemporary Art</p>
+      <p class="lead" id="hero-desc">Original paintings and handcrafted resin artworks created to complement refined interiors.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#collections">Explore the collections<i data-icon="arrow" class="icon-arrow"></i></a>
+        <a class="btn" href="#commissions">Commission a painting</a>
+      </div>
+      <p class="hero-badge" id="hero-badge" hidden><strong id="hero-badge-title"></strong> <span id="hero-badge-desc"></span></p>
+    </div></section>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-        <div class="mobile-drawer-header">
-            <div class="drawer-brand">
-                <span class="drawer-brand-title">RUBA ART PIECES</span>
-                <span class="drawer-sub-logo">Contemporary Studio</span>
-            </div>
-            <button type="button" class="mobile-drawer-close" onclick="toggleMobileNav(false)" aria-label="Close Navigation">&times;</button>
+    <section class="section" id="collections" aria-labelledby="collections-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="collections-title">Explore Our Collections</h2></div>
+        <a class="link" href="gallery.html">All products<i data-icon="arrow"></i></a></div>
+      <ul class="types">
+        <li><a class="type" href="gallery.html?collection=resin">
+          <span class="type-media"><img src="assets/img/discs-s.webp" data-type-img="resin" alt="Six glossy black and cream resin rounds on a wall" width="480" height="360" loading="lazy"></span>
+          <h3>Resin</h3>
+          <span class="muted">Poured pieces with depth and gloss.</span>
+          <span class="type-go">Explore Resin<i data-icon="arrow"></i></span>
+        </a></li>
+        <li><a class="type" href="gallery.html?collection=canvas">
+          <span class="type-media"><img src="assets/img/peony-s.webp" data-type-img="canvas" alt="Painting of pink peonies on deep blue" width="480" height="360" loading="lazy"></span>
+          <h3>Canvas</h3>
+          <span class="muted">Original paintings, made one at a time.</span>
+          <span class="type-go">Explore Canvas<i data-icon="arrow"></i></span>
+        </a></li>
+        <li><a class="type" href="gallery.html?collection=side-lamps">
+          <span class="type-media"><img data-type-img="side-lamps" alt="" width="480" height="360" hidden><i data-icon="lamp" class="type-empty"></i></span>
+          <h3>Side Lamps</h3>
+          <span class="muted">Handmade light for a table or bedside.</span>
+          <span class="type-go">Explore Side Lamps<i data-icon="arrow"></i></span>
+        </a></li>
+      </ul>
+    </div></section>
+
+    <section class="section" id="paintings" aria-labelledby="paintings-title"><div class="wrap">
+      <div class="section-head">
+        <div><h2 id="paintings-title">Recent pieces</h2><p class="muted">Choose one to see it closer and ask about it.</p></div>
+        <a class="link" href="gallery.html">See all products<i data-icon="arrow"></i></a>
+      </div>
+      <ul class="works" id="featured" aria-busy="true"><li class="work skeleton" aria-hidden="true"><div class="work-frame"></div></li><li class="work skeleton" aria-hidden="true"><div class="work-frame"></div></li><li class="work skeleton" aria-hidden="true"><div class="work-frame"></div></li></ul>
+    </div></section>
+
+    <section class="section" id="about"><div class="wrap split">
+      <img class="about-photo" id="about-img" src="assets/img/studio.webp" width="1100" height="1247" loading="lazy" alt="Finished canvases leaning together in the studio">
+      <div>
+        <h2 id="about-title">About the studio</h2>
+        <blockquote id="about-quote">"I create contemporary artworks that bring calm, texture, and timeless elegance into modern interiors."</blockquote>
+        <p id="about-desc">Each painting starts with the room it may live in: its light, its colours and the size of the wall. Layers of paint, texture and gold are built up by hand.</p>
+        <div class="pillars">
+          <div><h3 id="pillar-title-1">Made by hand</h3><p class="muted" id="pillar-desc-1">Each canvas is painted and finished in the studio, one at a time.</p></div>
+          <div><h3 id="pillar-title-2">Made to fit</h3><p class="muted" id="pillar-desc-2">Colours and size can be matched to your furniture, stone and wood.</p></div>
         </div>
-        <nav class="mobile-drawer-nav">
-            <a href="index.html" class="active" onclick="toggleMobileNav(false)">Home</a>
-            <a href="gallery.html" onclick="toggleMobileNav(false)">Collections</a>
-            <a href="#commissions" onclick="toggleMobileNav(false)">Commissions</a>
-            <a href="#about" onclick="toggleMobileNav(false)">About</a>
-            <a href="#contact" onclick="toggleMobileNav(false)">Contact</a>
-        </nav>
-        <div class="mobile-drawer-footer">
-            <a href="https://wa.me/962790692555" target="_blank" class="primary-btn drawer-inquire-btn">WhatsApp Concierge</a>
-            <p class="drawer-contact-note">Amman, Jordan &bull; Worldwide Private Placement</p>
+      </div>
+    </div></section>
+
+    <section class="section" id="commissions" aria-labelledby="commissions-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="commissions-title">Commission a painting</h2><p class="muted">For homes, designers and architects who need a certain size or palette.</p></div></div>
+      <ol class="steps">
+        <li><h3>Tell us about the space</h3><p class="muted">Share the wall size, the colours in the room and any photos.</p></li>
+        <li><h3>Agree the idea</h3><p class="muted">We settle the colours, texture, size and price before painting starts.</p></li>
+        <li><h3>Painting</h3><p class="muted">The piece is built up in layers over several weeks.</p></li>
+        <li><h3>Delivery</h3><p class="muted">It is packed carefully and shipped to you, in Jordan or abroad.</p></li>
+      </ol>
+      <div class="split" id="contact">
+        <div>
+          <h3>Start with a few lines</h3>
+          <p class="muted">Fill in the form, or message the studio directly.</p>
+          <ul class="contact-list">
+            <li><i data-icon="chat"></i><a href="https://wa.me/962790692555" target="_blank" rel="noopener">+962 79 069 2555</a></li>
+            <li><i data-icon="pin"></i>Amman, Jordan</li>
+            <li><i data-icon="parcel"></i>Worldwide shipping and insurance included</li>
+          </ul>
         </div>
+        <div>
+          <form class="form" id="inquiry">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="f-country">City or country (optional)</label><input id="f-country" name="country" autocomplete="country-name"></div>
+            <div class="field"><label for="f-details">What would you like?</label><textarea id="f-details" name="details" required aria-describedby="f-hint"></textarea><span class="hint" id="f-hint">For example: 120 × 150 cm for a living room, warm beige with a little gold.</span></div>
+            <div class="field"><label for="f-photo">Photo of the room or an idea (optional)</label><input id="f-photo" name="photo" type="file" accept="image/*"></div>
+            <button type="submit" class="btn btn-primary">Send my request</button>
+          </form>
+          <div class="status" id="inquiry-status" role="status" hidden></div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div><a class="brand" ondblclick="location.href='admin.html'" href="index.html"><i data-icon="bloom"></i>Ruba Art Pieces</a><p class="muted small">Original paintings, made in Amman, Jordan. &copy; 2026</p></div>
+    <nav aria-label="Footer"><a href="gallery.html">Collections</a><a href="#commissions">Commissions</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://wa.me/962790692555" target="_blank" rel="noopener">+962 79 069 2555</a></nav>
+  </div></footer>
+  <nav class="dock" aria-label="Commission"><a class="btn btn-primary" href="#commissions">Commission a painting</a></nav>
+  <dialog class="viewer" id="artwork" aria-labelledby="art-title">
+      <button type="button" class="icon-btn viewer-close" data-close aria-label="Close"><i data-icon="close"></i></button>
+      <div class="viewer-body">
+    <div class="viewer-media"><img id="art-img" src="data:," alt=""><div class="thumbs" id="art-thumbs"></div></div>
+    <div class="viewer-info">
+      <h2 id="art-title"></h2><p class="lead" id="art-price"></p>
+      <dl class="facts" id="art-facts"></dl><p id="art-desc"></p>
+      <a class="btn btn-primary" id="art-ask" href="#" target="_blank" rel="noopener"><i data-icon="chat"></i>Inquire About This Artwork</a>
     </div>
-    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" onclick="toggleMobileNav(false)"></div>
-
-    <main>
-        <!-- Full-Bleed Merged Hero Section (rawanbags.store Style) -->
-        <section class="hero-section hero-fullbleed" id="hero">
-            <!-- Full-Bleed Artwork Background & Luxury Dark Gradient Overlay -->
-            <div class="hero-bg-wrapper">
-                <img src="images/hero_luxury_interior.png" alt="Luxury Architectural Interior with Statement Artwork" id="hero-img" class="hero-bg-img" onerror="handleHeroImageError(this)">
-                <div class="hero-bg-overlay"></div>
-            </div>
-
-            <div class="container hero-container">
-                <div class="hero-content-overlay">
-                    <span class="hero-tag" id="hero-tag">Bespoke Contemporary Art</span>
-                    <h1 class="hero-title" id="hero-title">Timeless Art for <em>Modern Interiors</em></h1>
-                    <p class="hero-description" id="hero-desc">Original paintings and handcrafted resin artworks created to complement refined interiors.</p>
-                    <div class="hero-buttons">
-                        <a href="gallery.html" class="primary-btn">View Collections</a>
-                        <a href="#commissions" class="secondary-btn">Commission a Piece</a>
-                    </div>
-                    
-                    <!-- Conditional Badge (auto-hides when both fields are empty) -->
-                    <div class="hero-badge" id="hero-badge-container" style="display:none;">
-                        <div class="hero-badge-title" id="hero-badge-title"></div>
-                        <div class="hero-badge-desc" id="hero-badge-desc"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Studio Moments (Artist Stories) Bar directly below Hero -->
-        <section class="studio-moments-section studio-moments studio-moments-container" id="studio-moments-section">
-            <div class="container">
-                <div class="stories-header">
-                    <div class="stories-title-group">
-                        <div class="stories-live-pill">
-                            <span class="live-dot"></span>
-                            <span>Studio Live</span>
-                        </div>
-                        <h3 class="stories-title">Studio Moments</h3>
-                    </div>
-                    <span class="stories-subtext">Tap an avatar to experience latest studio creations & behind-the-scenes</span>
-                </div>
-                
-                <div class="stories-bar-wrapper">
-                    <button type="button" class="stories-scroll-arrow left" id="stories-scroll-left" onclick="scrollStoriesTrack(-220)" aria-label="Scroll left">&#8249;</button>
-                    <div class="stories-track" id="stories-track">
-                        <!-- Loaded dynamically -->
-                    </div>
-                    <button type="button" class="stories-scroll-arrow right" id="stories-scroll-right" onclick="scrollStoriesTrack(220)" aria-label="Scroll right">&#8250;</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Best Sellers / Selected Artworks Section -->
-        <section class="artworks-section" id="selected-works">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-subtitle">Selected Masterpieces</span>
-                    <h2>Best Sellers & Recent Creations</h2>
-                    <p style="margin-top: 15px;">Handcrafted statement artworks currently available for acquisition or private placement.</p>
-                </div>
-
-                <div class="artworks-grid" id="featured-works-grid">
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 0;">
-                        <p style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;">Loading Curated Artworks...</p>
-                    </div>
-                </div>
-                
-                <div style="text-align: center; margin-top: 60px;">
-                    <a href="gallery.html" class="primary-btn">Explore Full Gallery</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- ABOUT THE STUDIO SECTION (EDITABLE CONTENT)                       -->
-        <!-- Modify directly in HTML below or via the ABOUT_STUDIO_CONTENT     -->
-        <!-- JavaScript object at the bottom of index.html.                    -->
-        <!-- ================================================================= -->
-        <section class="about-section" id="about">
-            <div class="container">
-                <div class="about-grid">
-                    <!-- Left: Studio Photo -->
-                    <div class="about-image-wrapper">
-                        <div class="about-image-frame">
-                            <img src="images/artist_studio_atwork.png" alt="Inside the Atelier Art Studio" id="about-studio-img">
-                        </div>
-                    </div>
-                    
-                    <!-- Right: Studio Narrative, Motto & Pillars -->
-                    <div class="about-content">
-                        <span class="section-subtitle" id="about-studio-subtitle">Artistic Philosophy</span>
-                        <h2 id="about-studio-title">About The Studio</h2>
-                        
-                        <!-- Main Artistic Quote -->
-                        <blockquote class="about-quote" id="about-studio-quote">
-                            "I create contemporary artworks that bring calm, texture, and timeless elegance into modern interiors."
-                        </blockquote>
-                        
-                        <!-- Studio Narrative Description -->
-                        <p id="about-studio-desc">Every piece originates from an exploration of spatial equilibrium, high-grade resin physics, and organic texture. Designed specifically to interact with architectural lighting and interior proportions, each canvas serves as a tactile focal point.</p>
-                        
-                        <!-- Core Studio Pillars -->
-                        <div class="about-pillars" id="about-pillars-container">
-                            <div class="pillar-item" id="about-pillar-1">
-                                <h4 id="about-pillar-title-1">Craftsmanship</h4>
-                                <p id="about-pillar-desc-1">Uncompromising archival materials, bespoke wood frames, and hand-poured multi-layered resin glazes.</p>
-                            </div>
-                            <div class="pillar-item" id="about-pillar-2">
-                                <h4 id="about-pillar-title-2">Interior Harmony</h4>
-                                <p id="about-pillar-desc-2">Color palettes tailored specifically to complement microcement, stone, fine timber, and neutral textiles.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Commission Section & Workflow Timeline -->
-        <section class="commission-section" id="commissions">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-subtitle">Bespoke Creations</span>
-                    <h2>The Commission Experience</h2>
-                    <p style="margin-top: 15px;">A tailored process for interior designers, architects, and discerning private collectors seeking custom statement art.</p>
-                </div>
-
-                <!-- 4-Step Process Timeline -->
-                <div class="process-grid">
-                    <div class="process-step">
-                        <div class="step-num">01</div>
-                        <h3 class="step-title">Consultation</h3>
-                        <p class="step-desc">We review your interior plans, color palettes, wall dimensions, and architectural atmosphere to establish the initial vision.</p>
-                    </div>
-
-                    <div class="process-step">
-                        <div class="step-num">02</div>
-                        <h3 class="step-title">Concept Development</h3>
-                        <p class="step-desc">Tailored material swatches, digital renders, and texture samples are prepared to ensure perfect spatial harmony.</p>
-                    </div>
-
-                    <div class="process-step">
-                        <div class="step-num">03</div>
-                        <h3 class="step-title">Creation</h3>
-                        <p class="step-desc">Handcrafted over several weeks using multi-layer resin application, hand-pigmented oils, and structural curing.</p>
-                    </div>
-
-                    <div class="process-step">
-                        <div class="step-num">04</div>
-                        <h3 class="step-title">Delivery</h3>
-                        <p class="step-desc">White-glove protective packaging and insured worldwide freight delivery straight to your residential or commercial site.</p>
-                    </div>
-                </div>
-
-                <!-- Commission Inquiry Form -->
-                <div class="commission-form-container" id="contact">
-                    <div class="contact-grid">
-                        <div class="contact-info-list">
-                            <div>
-                                <span class="section-subtitle">Inquire</span>
-                                <h3 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 20px;">Start Your Commission</h3>
-                                <p style="font-size: 0.95rem;">Collaborate directly with the studio to craft a bespoke artwork formatted for your architectural space.</p>
-                            </div>
-                            
-                            <div class="contact-info-item">
-                                <h4>Studio Headquarters</h4>
-                                <p>Amman, Jordan</p>
-                            </div>
-                            
-                            <div class="contact-info-item">
-                                <h4>Global Concierge</h4>
-                                <p><a href="https://wa.me/962790692555" target="_blank">+962 79 069 2555</a></p>
-                            </div>
-
-                            <div class="contact-info-item">
-                                <h4>International Freight</h4>
-                                <p>Worldwide Shipping & Insurance Included</p>
-                            </div>
-                        </div>
-
-                        <!-- Client Form -->
-                        <form class="contact-form" onsubmit="submitInquiry(event);">
-                            <div class="form-group">
-                                <label for="client-name">Your Full Name</label>
-                                <input type="text" id="client-name" required placeholder="e.g. Victoria Sterling">
-                            </div>
-                            <div class="form-group">
-                                <label for="client-email">Email Address</label>
-                                <input type="email" id="client-email" required placeholder="e.g. victoria@sterlinginteriors.com">
-                            </div>
-                            <div class="form-group">
-                                <label for="client-country">Location / Country</label>
-                                <input type="text" id="client-country" required placeholder="e.g. London, United Kingdom">
-                            </div>
-                            <div class="form-group">
-                                <label for="commission-details">Desired Dimensions & Palette Notes</label>
-                                <textarea id="commission-details" required placeholder="e.g. 150x200cm resin panel for high-ceiling living area. Warm beige palette with subtle bronze accents..."></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label>Inspirational Photo / Floor Plan (Optional)</label>
-                                <label class="file-upload-label" for="inquiry-photo">
-                                    <span id="file-label-text">Select Image File</span>
-                                </label>
-                                <input type="file" id="inquiry-photo" accept="image/*" style="display: none;">
-                            </div>
-                            <button type="submit" id="submit-inquiry-btn" class="primary-btn" style="width: 100%;">Start Your Commission</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Luxury Footer -->
-    <footer class="main-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <div class="footer-logo-text">RUBA ART PIECES</div>
-                    <p class="footer-tagline">Contemporary Studio & Bespoke Creations</p>
-                </div>
-                
-                <div class="footer-column">
-                    <h4>Navigation</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="gallery.html">Collections</a></li>
-                        <li><a href="#commissions">Commissions</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h4>Studio Concierge</h4>
-                    <ul class="footer-links">
-                        <li><a href="https://wa.me/962790692555" target="_blank">WhatsApp Chat</a></li>
-                        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
-                        <li><span>Amman, Jordan</span></li>
-                        <li><span>Worldwide Freight</span></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 Ruba Art Pieces. All Rights Reserved.</p>
-                <p>Designed for Refined Interiors</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Artwork Modal View -->
-    <div id="artwork-modal" class="artwork-modal" style="display: none;">
-        <div class="modal-overlay" onclick="closeModal()"></div>
-        <div class="modal-container">
-            <button class="modal-close" onclick="closeModal()">&times;</button>
-            <div class="modal-content">
-                <div class="modal-gallery-pane">
-                    <div class="modal-main-image-wrapper">
-                        <img id="modal-main-img" src="" alt="Artwork Main View">
-                    </div>
-                    <div id="modal-thumbnails" class="modal-thumbnails"></div>
-                </div>
-                <div class="modal-info-pane">
-                    <span class="modal-price-badge" id="modal-art-price">Available Upon Inquiry</span>
-                    <h2 id="modal-art-name" class="modal-title"></h2>
-                    
-                    <div class="modal-meta-list">
-                        <div class="modal-meta-row">
-                            <span class="modal-meta-label">Dimensions</span>
-                            <span id="modal-art-size" class="modal-meta-value"></span>
-                        </div>
-                        <div class="modal-meta-row">
-                            <span class="modal-meta-label">Materials</span>
-                            <span id="modal-art-materials" class="modal-meta-value">High-Gloss Resin & Archival Pigment</span>
-                        </div>
-                        <div class="modal-meta-row">
-                            <span class="modal-meta-label">Collection</span>
-                            <span id="modal-art-collection" class="modal-meta-value">Contemporary</span>
-                        </div>
-                        <div class="modal-meta-row">
-                            <span class="modal-meta-label">Edition</span>
-                            <span id="modal-art-edition" class="modal-meta-value">Original Artwork (1 of 1)</span>
-                        </div>
-                        <div class="modal-meta-row">
-                            <span class="modal-meta-label">Availability</span>
-                            <span id="modal-art-status" class="modal-meta-value">Available Upon Inquiry</span>
-                        </div>
-                    </div>
-                    
-                    <p class="modal-story" id="modal-art-story">Handcrafted multi-layered resin and pigment canvas engineered for contemporary architectural settings. Each work reflects subtle ambient light shifts throughout the day.</p>
-                    
-                    <div class="modal-actions">
-                        <a id="modal-inquiry-btn" href="https://wa.me/962790692555" target="_blank" class="primary-btn" style="text-align: center;">Inquire for Acquisition</a>
-                        <button onclick="closeModal()" class="secondary-btn">Close View</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+  </div></dialog>
+  <dialog class="story-view" id="story" aria-labelledby="story-title">
+    <div class="story-bar"><p id="story-title"></p><button type="button" class="icon-btn" id="story-close" aria-label="Close story"><i data-icon="close"></i></button></div>
+    <div class="story-media" id="story-media"></div>
+    <div class="story-foot">
+      <button type="button" class="icon-btn" id="story-prev" aria-label="Previous story"><i data-icon="left"></i></button>
+      <a class="btn btn-primary" id="story-ask" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <button type="button" class="icon-btn" id="story-next" aria-label="Next story"><i data-icon="right"></i></button>
     </div>
-
-    <!-- Fullscreen Studio Stories Viewer Modal -->
-    <div id="story-viewer-modal" class="story-viewer-modal" onclick="handleStoryModalBackdrop(event)" role="dialog" aria-modal="true" aria-label="Studio Stories Viewer">
-        <div class="story-viewer-container" onclick="event.stopPropagation()">
-            <!-- Top Story Progress Bars -->
-            <div class="story-progress-container" id="story-progress-container"></div>
-
-            <!-- Story Header -->
-            <div class="story-viewer-header">
-                <div class="story-author-info">
-                    <img src="images/artist_studio_atwork.png" alt="Ruba Art Pieces" class="story-author-avatar">
-                    <div class="story-author-meta">
-                        <span class="story-author-name">Ruba Art Pieces</span>
-                        <span class="story-author-time" id="story-author-time">Studio Live</span>
-                    </div>
-                </div>
-                <div class="story-viewer-controls">
-                    <button type="button" class="story-control-btn" id="story-mute-btn" onclick="toggleStoryMute()" title="Toggle Sound" style="display: none;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="story-mute-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-                    </button>
-                    <button type="button" class="story-control-btn story-close-btn" onclick="closeStoryViewer()" title="Close Viewer">&times;</button>
-                </div>
-            </div>
-
-            <!-- Media Container -->
-            <div class="story-media-box" id="story-media-box" onmousedown="pauseStory()" onmouseup="resumeStory()" ontouchstart="pauseStory()" ontouchend="resumeStory()">
-                <!-- Left tap zone (prev) -->
-                <div class="story-tap-zone prev" onclick="navigateStory(-1)" aria-label="Previous story"></div>
-                <!-- Right tap zone (next) -->
-                <div class="story-tap-zone next" onclick="navigateStory(1)" aria-label="Next story"></div>
-                
-                <img id="story-viewer-img" src="" alt="Studio Story" style="display: none;">
-                <video id="story-viewer-video" playsinline style="display: none;"></video>
-            </div>
-
-            <!-- Bottom Story Overlay / Action -->
-            <div class="story-viewer-footer">
-                <div class="story-caption" id="story-viewer-caption"></div>
-                <a href="#" id="story-action-link" target="_blank" rel="noopener noreferrer" class="story-action-btn">
-                    <span>Inquire on WhatsApp</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
-
-            <!-- Nav buttons on desktop outside container -->
-            <button type="button" class="story-nav-btn prev" onclick="navigateStory(-1)" aria-label="Previous story">&#8249;</button>
-            <button type="button" class="story-nav-btn next" onclick="navigateStory(1)" aria-label="Next story">&#8250;</button>
-        </div>
-    </div>
-
-    <!-- Scripts & Supabase Integration -->
-    <script>
-        // Supabase Initialization
-        const SUPABASE_URL  = "https://buxxsxnvoahxsgsuimvo.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_nVpxpdYZKdDKgyuWZA62mg_QMKx_qlO";
-        const { createClient } = supabase;
-        const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        const LUXURY_COLLECTION_IMAGES = {
-            'white': 'images/collection_white.png',
-            'black': 'images/collection_black.png',
-            'navy': 'images/collection_navy.png',
-            'golden shadows': 'images/collection_golden_shadows.png',
-            'quiet forms': 'images/collection_quiet_forms.png',
-            'earth & stone': 'images/collection_earth_stone.png',
-            'spring-collection': 'images/collection_golden_shadows.png'
-        };
-
-        // Scroll Reveal Animation (Museum Pace Fade & Float)
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const elementsToReveal = document.querySelectorAll('.hero-content, .hero-media-wrapper, .section-header, .collection-card, .art-card, .about-grid, .process-step, .contact-grid');
-            elementsToReveal.forEach((el) => {
-                el.classList.add('reveal-element');
-                revealObserver.observe(el);
-            });
-
-            // Initialize dynamic data fetches from Supabase & content hydration
-            updateHeroBadgeVisibility();
-            loadHeroShowcase();
-            loadStudioStories();
-            loadAboutStudio();
-            loadFeaturedArtworks();
-        });
-
-        // Mobile Navigation Drawer Toggle
-        function toggleMobileNav(forceState) {
-            const drawer = document.getElementById('mobile-nav-drawer');
-            const backdrop = document.getElementById('mobile-nav-backdrop');
-            const toggleBtn = document.getElementById('mobile-nav-toggle');
-            if (!drawer) return;
-            const shouldOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('active');
-            drawer.classList.toggle('active', shouldOpen);
-            if (backdrop) backdrop.classList.toggle('active', shouldOpen);
-            if (toggleBtn) toggleBtn.classList.toggle('active', shouldOpen);
-            document.body.style.overflow = shouldOpen ? 'hidden' : '';
-        }
-
-        // Cursor Glow Effect
-        document.addEventListener('mousemove', function(e) {
-            const glow = document.getElementById('cursor-glow');
-            if(glow) {
-                glow.style.left = e.clientX + 'px';
-                glow.style.top = e.clientY + 'px';
-            }
-        });
-
-        // Transparent Header Scroll Transition
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header') || document.querySelector('.main-header');
-            if (header && header.classList.contains('header-overlay')) {
-                if (window.scrollY > 60) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            }
-        });
-
-        // ─── Supabase Image URL Helper ─────────────────────────────────────────
-        function resolveImageUrl(path) {
-            if (!path || typeof path !== 'string') return '';
-            const trimmed = path.trim();
-            if (!trimmed) return '';
-            if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-                return trimmed;
-            }
-            if (trimmed.startsWith('images/') || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
-                return trimmed;
-            }
-            if (trimmed.startsWith('artworks/')) {
-                return `${SUPABASE_URL}/storage/v1/object/public/${trimmed}`;
-            }
-            const clean = trimmed.replace(/^\/+/, '');
-            if (clean.startsWith('artworks/')) {
-                return `${SUPABASE_URL}/storage/v1/object/public/${clean}`;
-            }
-            return `${SUPABASE_URL}/storage/v1/object/public/artworks/${clean}`;
-        }
-
-        // Backward compatibility
-        const normalizeStorageUrl = resolveImageUrl;
-
-        // Graceful hero image fallback handler — prevents 404 retry loops
-        function handleHeroImageError(imgEl) {
-            if (!imgEl) return;
-            imgEl.onerror = null; // Prevent repeated error firing
-            const cdnFallback = 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80';
-            console.warn('[Hero] Primary image 404, switching to CDN fallback. Failed src was:', imgEl.src);
-            imgEl.src = cdnFallback;
-        }
-
-        // Hero showcase overlay badge visibility controller
-        function updateHeroBadgeVisibility(title, desc) {
-            const badgeContainer = document.getElementById('hero-badge-container') || document.querySelector('.hero-badge');
-            const badgeTitleEl = document.getElementById('hero-badge-title');
-            const badgeDescEl = document.getElementById('hero-badge-desc');
-
-            const cleanTitle = (title !== undefined && title !== null ? String(title) : (badgeTitleEl ? badgeTitleEl.innerText : '')).trim();
-            const cleanDesc = (desc !== undefined && desc !== null ? String(desc) : (badgeDescEl ? badgeDescEl.innerText : '')).trim();
-
-            if (badgeTitleEl) {
-                badgeTitleEl.innerText = cleanTitle;
-                badgeTitleEl.style.display = cleanTitle ? '' : 'none';
-            }
-            if (badgeDescEl) {
-                badgeDescEl.innerText = cleanDesc;
-                badgeDescEl.style.display = cleanDesc ? '' : 'none';
-            }
-
-            if (badgeContainer) {
-                if (!cleanTitle && !cleanDesc) {
-                    badgeContainer.style.display = 'none';
-                    badgeContainer.classList.add('is-hidden');
-                } else {
-                    badgeContainer.style.display = '';
-                    badgeContainer.classList.remove('is-hidden');
-                }
-            }
-        }
-
-        // 0. DYNAMIC HERO SHOWCASE MANAGEMENT
-        async function loadHeroShowcase() {
-            try {
-                // Apply locally cached configuration first to eliminate visual flicker
-                try {
-                    const localHero = localStorage.getItem('ruba_cached_hero');
-                    if (localHero) {
-                        const parsed = JSON.parse(localHero);
-                        if (parsed && (parsed.badgeTitle !== undefined || parsed.badgeDesc !== undefined)) {
-                            updateHeroBadgeVisibility(parsed.badgeTitle, parsed.badgeDesc);
-                        }
-                    }
-                } catch (e) {}
-
-                let heroData = null;
-                let settingsHero = null;
-                let artworksHero = null;
-
-                // 1. Check dedicated site_settings table first
-                try {
-                    const { data: settingRow, error: setErr } = await db
-                        .from('site_settings')
-                        .select('value')
-                        .eq('key', 'hero_showcase')
-                        .maybeSingle();
-
-                    if (!setErr && settingRow && settingRow.value) {
-                        settingsHero = typeof settingRow.value === 'string' ? JSON.parse(settingRow.value) : settingRow.value;
-                    }
-                } catch (e) {}
-
-                // 2. Check artworks table where category = 'hero_showcase' or id = 'hero_main'
-                try {
-                    let { data: artHero, error: artErr } = await db
-                        .from('artworks')
-                        .select('*')
-                        .eq('category', 'hero_showcase')
-                        .order('created_at', { ascending: false })
-                        .limit(1)
-                        .maybeSingle();
-
-                    if (!artHero) {
-                        try {
-                            const { data: byId } = await db
-                                .from('artworks')
-                                .select('*')
-                                .eq('id', 'hero_main')
-                                .limit(1)
-                                .maybeSingle();
-                            if (byId) artHero = byId;
-                        } catch (e) {}
-                    }
-
-                    if (artHero) {
-                        let meta = {};
-                        if (artHero.secondary_images) {
-                            try {
-                                if (typeof artHero.secondary_images === 'string') {
-                                    meta = JSON.parse(artHero.secondary_images);
-                                } else if (Array.isArray(artHero.secondary_images) && artHero.secondary_images.length > 0) {
-                                    meta = typeof artHero.secondary_images[0] === 'string' && artHero.secondary_images[0].startsWith('{')
-                                        ? JSON.parse(artHero.secondary_images[0])
-                                        : (typeof artHero.secondary_images[0] === 'object' ? artHero.secondary_images[0] : {});
-                                }
-                            } catch {}
-                        }
-
-                        const metaBadgeTitle = meta && meta.badgeTitle !== undefined ? meta.badgeTitle : undefined;
-                        const metaBadgeDesc = meta && meta.badgeDesc !== undefined ? meta.badgeDesc : undefined;
-                        const artBadgeTitle = artHero.price !== null && artHero.price !== undefined ? artHero.price : undefined;
-                        const artBadgeDesc = artHero.size !== null && artHero.size !== undefined ? artHero.size : undefined;
-
-                        const loadedBadgeTitle = metaBadgeTitle !== undefined ? metaBadgeTitle : (artBadgeTitle !== undefined ? artBadgeTitle : '');
-                        const loadedBadgeDesc = metaBadgeDesc !== undefined ? metaBadgeDesc : (artBadgeDesc !== undefined ? artBadgeDesc : '');
-
-                        artworksHero = {
-                            imageUrl: artHero.image_url || meta.imageUrl,
-                            badgeTitle: loadedBadgeTitle,
-                            badgeDesc: loadedBadgeDesc,
-                            headline: artHero.name || meta.headline,
-                            tagline: meta.tagline,
-                            description: artHero.description || meta.description,
-                            updated_at: artHero.created_at || meta.updated_at
-                        };
-                    }
-                } catch (e) {}
-
-                // Choose the freshest configuration available
-                if (settingsHero && artworksHero) {
-                    const settingsTime = settingsHero.updated_at ? new Date(settingsHero.updated_at).getTime() : 0;
-                    const artworksTime = artworksHero.updated_at ? new Date(artworksHero.updated_at).getTime() : 0;
-                    heroData = artworksTime > settingsTime ? artworksHero : settingsHero;
-                } else {
-                    heroData = settingsHero || artworksHero;
-                }
-
-                const heroImg = document.getElementById('hero-img');
-
-                // Resolve raw stored value → guaranteed full URL
-                let heroImageUrl = heroData?.imageUrl ? resolveImageUrl(heroData.imageUrl) : '';
-
-                // Nothing in DB yet — keep the local file already set in the <img> src
-                if (!heroImageUrl) {
-                    heroImageUrl = heroImg ? (heroImg.getAttribute('src') || '') : '';
-                }
-
-                if (heroImg && heroImageUrl) {
-                    heroImg.onerror = function() { handleHeroImageError(this); };
-
-                    // Force cache-busting query parameter (?t=Date.now()) so browser never loads stale cache
-                    let finalUrl = resolveImageUrl(heroImageUrl);
-                    if (finalUrl && !finalUrl.startsWith('data:') && !finalUrl.startsWith('blob:')) {
-                        const separator = finalUrl.includes('?') ? '&' : '?';
-                        finalUrl = `${finalUrl}${separator}t=${Date.now()}`;
-                    }
-
-                    console.log('[Hero] Applying cache-busted image URL:', finalUrl);
-                    heroImg.src = finalUrl;
-                }
-
-                if (heroData) {
-                    const bTitle = heroData.badgeTitle !== undefined ? heroData.badgeTitle : undefined;
-                    const bDesc = heroData.badgeDesc !== undefined ? heroData.badgeDesc : undefined;
-                    updateHeroBadgeVisibility(bTitle, bDesc);
-
-                    try {
-                        localStorage.setItem('ruba_cached_hero', JSON.stringify({
-                            badgeTitle: heroData.badgeTitle,
-                            badgeDesc: heroData.badgeDesc,
-                            imageUrl: heroData.imageUrl
-                        }));
-                    } catch (e) {}
-
-                    if (heroData.tagline) {
-                        const el = document.getElementById('hero-tag');
-                        if (el) el.innerText = heroData.tagline;
-                    }
-                    if (heroData.headline) {
-                        const el = document.getElementById('hero-title');
-                        if (el) el.innerHTML = heroData.headline;
-                    }
-                    if (heroData.description) {
-                        const el = document.getElementById('hero-desc');
-                        if (el) el.innerText = heroData.description;
-                    }
-                } else {
-                    updateHeroBadgeVisibility();
-                }
-
-            } catch (err) {
-                console.warn('Hero showcase dynamic fetch note:', err);
-            }
-        }
-
-        // 1. EDITABLE "ABOUT THE STUDIO" CONFIGURATION & HYDRATION
-        // Easily update the studio photo, quote, narrative, and pillars below:
-        const ABOUT_STUDIO_CONTENT = {
-            image: "images/artist_studio_atwork.png",
-            imageAlt: "Inside the Atelier Art Studio",
-            subtitle: "Artistic Philosophy",
-            title: "About The Studio",
-            quote: "\"I create contemporary artworks that bring calm, texture, and timeless elegance into modern interiors.\"",
-            description: "Every piece originates from an exploration of spatial equilibrium, high-grade resin physics, and organic texture. Designed specifically to interact with architectural lighting and interior proportions, each canvas serves as a tactile focal point.",
-            pillars: [
-                {
-                    title: "Craftsmanship",
-                    desc: "Uncompromising archival materials, bespoke wood frames, and hand-poured multi-layered resin glazes."
-                },
-                {
-                    title: "Interior Harmony",
-                    desc: "Color palettes tailored specifically to complement microcement, stone, fine timber, and neutral textiles."
-                }
-            ]
-        };
-
-        function renderAboutStudio(customData) {
-            try {
-                const data = customData || ABOUT_STUDIO_CONTENT;
-                if (!data) return;
-                const imgEl = document.getElementById('about-studio-img');
-                const subEl = document.getElementById('about-studio-subtitle');
-                const titleEl = document.getElementById('about-studio-title');
-                const quoteEl = document.getElementById('about-studio-quote');
-                const descEl = document.getElementById('about-studio-desc');
-                const pTitle1 = document.getElementById('about-pillar-title-1');
-                const pDesc1 = document.getElementById('about-pillar-desc-1');
-                const pTitle2 = document.getElementById('about-pillar-title-2');
-                const pDesc2 = document.getElementById('about-pillar-desc-2');
-
-                if (imgEl && data.image) {
-                    imgEl.src = resolveImageUrl(data.image);
-                    if (data.imageAlt) imgEl.alt = data.imageAlt;
-                }
-                if (subEl && data.subtitle) subEl.textContent = data.subtitle;
-                if (titleEl && data.title) titleEl.textContent = data.title;
-                if (quoteEl && data.quote) quoteEl.textContent = data.quote;
-                if (descEl && data.description) descEl.textContent = data.description;
-
-                const p1T = data.pillarTitle1 || (Array.isArray(data.pillars) ? data.pillars[0]?.title : null);
-                const p1D = data.pillarDesc1 || (Array.isArray(data.pillars) ? data.pillars[0]?.desc : null);
-                const p2T = data.pillarTitle2 || (Array.isArray(data.pillars) ? data.pillars[1]?.title : null);
-                const p2D = data.pillarDesc2 || (Array.isArray(data.pillars) ? data.pillars[1]?.desc : null);
-
-                if (pTitle1 && p1T) pTitle1.textContent = p1T;
-                if (pDesc1 && p1D) pDesc1.textContent = p1D;
-                if (pTitle2 && p2T) pTitle2.textContent = p2T;
-                if (pDesc2 && p2D) pDesc2.textContent = p2D;
-            } catch (err) {
-                console.warn('About Studio content hydration note:', err);
-            }
-        }
-
-        async function loadAboutStudio() {
-            // 1. Immediately hydrate with locally cached about data if present
-            try {
-                const cached = localStorage.getItem('ruba_cached_about');
-                if (cached) {
-                    const parsed = JSON.parse(cached);
-                    if (parsed) renderAboutStudio(parsed);
-                } else {
-                    renderAboutStudio(ABOUT_STUDIO_CONTENT);
-                }
-            } catch (e) {
-                renderAboutStudio(ABOUT_STUDIO_CONTENT);
-            }
-
-            // 2. Query Supabase for custom edits
-            try {
-                let aboutData = null;
-
-                // Check site_settings table
-                try {
-                    const { data: row, error: setErr } = await db
-                        .from('site_settings')
-                        .select('value')
-                        .eq('key', 'about_studio')
-                        .maybeSingle();
-
-                    if (!setErr && row && row.value) {
-                        aboutData = typeof row.value === 'string' ? JSON.parse(row.value) : row.value;
-                    }
-                } catch (e) {}
-
-                // Check artworks table fallback
-                if (!aboutData) {
-                    try {
-                        const { data: artAbout } = await db
-                            .from('artworks')
-                            .select('*')
-                            .eq('category', 'about_studio')
-                            .limit(1)
-                            .maybeSingle();
-
-                        if (artAbout) {
-                            let meta = {};
-                            if (artAbout.secondary_images) {
-                                try {
-                                    meta = typeof artAbout.secondary_images === 'string'
-                                        ? JSON.parse(artAbout.secondary_images)
-                                        : (Array.isArray(artAbout.secondary_images) ? (typeof artAbout.secondary_images[0] === 'string' ? JSON.parse(artAbout.secondary_images[0]) : artAbout.secondary_images[0]) : {});
-                                } catch {}
-                            }
-                            aboutData = {
-                                image: artAbout.image_url || meta.image || 'images/artist_studio_atwork.png',
-                                subtitle: artAbout.price || meta.subtitle || 'Artistic Philosophy',
-                                title: artAbout.name || meta.title || 'About The Studio',
-                                quote: artAbout.size || meta.quote || '"I create contemporary artworks that bring calm, texture, and timeless elegance into modern interiors."',
-                                description: artAbout.description || meta.description || 'Every piece originates from an exploration of spatial equilibrium, high-grade resin physics, and organic texture.',
-                                pillarTitle1: meta.pillarTitle1 || meta.pillars?.[0]?.title || 'Craftsmanship',
-                                pillarDesc1: meta.pillarDesc1 || meta.pillars?.[0]?.desc || 'Uncompromising archival materials, bespoke wood frames, and hand-poured multi-layered resin glazes.',
-                                pillarTitle2: meta.pillarTitle2 || meta.pillars?.[1]?.title || 'Interior Harmony',
-                                pillarDesc2: meta.pillarDesc2 || meta.pillars?.[1]?.desc || 'Color palettes tailored specifically to complement microcement, stone, fine timber, and neutral textiles.',
-                                updated_at: artAbout.created_at || meta.updated_at
-                            };
-                        }
-                    } catch (e) {}
-                }
-
-                if (aboutData) {
-                    renderAboutStudio(aboutData);
-                    try {
-                        localStorage.setItem('ruba_cached_about', JSON.stringify(aboutData));
-                    } catch (e) {}
-                }
-            } catch (err) {
-                console.warn('loadAboutStudio fetch note:', err);
-            }
-        }
-
-        // 2. DYNAMIC GALLERY & BESTSELLERS (from Supabase table: artworks / gallery_items)
-        async function loadFeaturedArtworks() {
-            const grid = document.getElementById('featured-works-grid');
-            if (!grid) return;
-
-            try {
-                let { data: artworks, error } = await db
-                    .from('artworks')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) {
-                    const res = await db.from('gallery_items').select('*').order('created_at', { ascending: false });
-                    if (!res.error && res.data) artworks = res.data;
-                    else throw error;
-                }
-
-                // Filter out studio moments and hero showcase
-                const validWorks = (artworks || []).filter(item => 
-                    item.category !== 'studio-moments' && 
-                    item.category !== 'studio_moments' &&
-                    item.category !== 'hero_showcase' &&
-                    item.category !== 'hero-showcase'
-                );
-
-                grid.innerHTML = '';
-
-                if (validWorks.length === 0) {
-                    grid.innerHTML = `
-                        <div class="empty-gallery-state">
-                            <h3>Studio Acquisitions</h3>
-                            <p>All current pieces are presently placed in private collections. Inquire with our concierge for bespoke commissions.</p>
-                            <a href="#commissions" class="secondary-btn">Commission a Custom Work</a>
-                        </div>
-                    `;
-                    return;
-                }
-
-                // Render dynamic gallery cards using JavaScript template literals
-                validWorks.forEach(artwork => {
-                    const title = artwork.title || artwork.name || 'Untitled Artwork';
-                    const imgUrl = resolveImageUrl(artwork.image_url) || 'images/collection_golden_shadows.png';
-                    const status = artwork.status || 'Available Upon Inquiry';
-                    const size = artwork.size || 'Custom Size';
-                    const description = artwork.description || `${size} | Bespoke Resin & Oil`;
-                    
-                    const priceFormatted = artwork.price 
-                        ? (artwork.price.toString().toLowerCase().includes('jod') ? artwork.price : `${artwork.price} JOD`)
-                        : 'Available Upon Inquiry';
-
-                    const card = document.createElement('div');
-                    card.className = 'art-card';
-                    card.style.cursor = 'pointer';
-                    card.onclick = () => openArtworkModal(artwork);
-
-                    card.innerHTML = `
-                        <div class="image-wrapper">
-                            <span class="art-badge-inquiry">${status}</span>
-                            <img src="${imgUrl}" alt="${title}" onerror="this.src='images/collection_golden_shadows.png'">
-                        </div>
-                        <div class="art-info">
-                            <h3>${title}</h3>
-                            <p class="details">${description}</p>
-                            <span class="price-tag">${priceFormatted}</span>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-
-            } catch (err) {
-                console.error('Error fetching artworks from Supabase:', err);
-                grid.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-                        <p>Unable to retrieve artworks at this moment. Please refresh or verify connection.</p>
-                    </div>
-                `;
-            }
-        }
-        // ─────────────────────────────────────────────────────────────
-        // 2B. STUDIO MOMENTS (ARTIST STORIES) SYSTEM & FULLSCREEN VIEWER
-        // ─────────────────────────────────────────────────────────────
-
-        let currentStudioStories = [];
-        let activeStoryIndex = 0;
-        let storyProgressInterval = null;
-        let storyProgressMs = 0;
-        let storyTotalDurationMs = 6000;
-        let isStoryPaused = false;
-        let isStoryMuted = true;
-
-        function isMediaVideo(url) {
-            if (!url) return false;
-            const clean = url.split('?')[0].toLowerCase();
-            return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov') || clean.endsWith('.ogg');
-        }
-
-        async function loadStudioStories() {
-    const track = document.getElementById('stories-track');
-    const section = document.getElementById('studio-moments-section');
-    if (!track) return;
-
-    let stories = [];
-    const nowIso = new Date().toISOString();
-
-    // 1. Main table
-    try {
-        const { data, error } = await db
-            .from('studio_stories')
-            .select('*')
-            .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
-            .order('created_at', { ascending: false });
-        if (!error && data && data.length > 0) stories = data;
-    } catch (e) { console.warn('[Studio Stories] studio_stories:', e); }
-
-    // 2. Fallback table
-    if (stories.length === 0) {
-        try {
-            const { data } = await db.from('studio_moments').select('*').order('created_at', { ascending: false });
-            if (data && data.length > 0) {
-                stories = data.map(m => ({
-                    id: m.id,
-                    title: m.title || 'Studio Story',
-                    media_url: m.image_url,
-                    link_url: m.caption && m.caption.startsWith('http') ? m.caption : null,
-                    created_at: m.created_at
-                }));
-            }
-        } catch (e) {}
-    }
-
-    // 3. Last fallback: artworks table, category studio-moments
-    if (stories.length === 0) {
-        try {
-            const { data } = await db.from('artworks').select('*')
-                .in('category', ['studio-moments', 'studio_moments'])
-                .order('created_at', { ascending: false });
-            if (data && data.length > 0) {
-                stories = data.map(a => ({
-                    id: a.id,
-                    title: a.name || 'Studio Story',
-                    media_url: a.image_url,
-                    link_url: a.price && String(a.price).startsWith('http') ? a.price : null,
-                    created_at: a.created_at
-                }));
-            }
-        } catch (e) {}
-    }
-
-    currentStudioStories = stories;
-
-    // No stories: hide the entire Studio Moments section (no defaults)
-    if (stories.length === 0) {
-        if (section) section.style.display = 'none';
-        return;
-    }
-    if (section) section.style.display = '';
-    renderStoriesBar(stories);
-}
-
-        function renderStoriesBar(stories) {
-            const track = document.getElementById('stories-track');
-            if (!track) return;
-
-            track.innerHTML = '';
-            stories.forEach((story, index) => {
-                const isVid = isMediaVideo(story.media_url);
-                const resolvedUrl = resolveImageUrl(story.media_url);
-
-                const item = document.createElement('button');
-                item.type = 'button';
-                item.className = 'story-avatar-item';
-                item.setAttribute('aria-label', `View story: ${story.title}`);
-                item.onclick = () => openStoryViewer(index);
-
-                item.innerHTML = `
-                    <div class="story-ring-outer">
-                        <div class="story-ring-inner">
-                            ${isVid 
-                                ? `<video src="${resolvedUrl}#t=0.1" preload="metadata" muted playsinline></video>`
-                                : `<img src="${resolvedUrl}" alt="${story.title}" onerror="this.src='images/artist_studio_atwork.png'">`
-                            }
-                            ${isVid ? `<span class="story-video-badge">&#9654;</span>` : ''}
-                        </div>
-                    </div>
-                    <span class="story-label" title="${story.title}">${story.title}</span>
-                `;
-                track.appendChild(item);
-            });
-        }
-
-        function scrollStoriesTrack(amount) {
-            const track = document.getElementById('stories-track');
-            if (track) {
-                track.scrollBy({ left: amount, behavior: 'smooth' });
-            }
-        }
-
-        function openStoryViewer(index) {
-            if (!currentStudioStories || currentStudioStories.length === 0) return;
-            if (index < 0) index = 0;
-            if (index >= currentStudioStories.length) index = currentStudioStories.length - 1;
-
-            activeStoryIndex = index;
-            const modal = document.getElementById('story-viewer-modal');
-            if (!modal) return;
-
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            initStoryProgressBars();
-            displayActiveStory();
-        }
-
-        function closeStoryViewer() {
-            const modal = document.getElementById('story-viewer-modal');
-            if (modal) modal.classList.remove('active');
-            document.body.style.overflow = '';
-
-            clearStoryTimer();
-            const video = document.getElementById('story-viewer-video');
-            if (video) {
-                video.pause();
-                video.src = '';
-            }
-        }
-
-        function handleStoryModalBackdrop(e) {
-            if (e.target && e.target.id === 'story-viewer-modal') {
-                closeStoryViewer();
-            }
-        }
-
-        function initStoryProgressBars() {
-            const container = document.getElementById('story-progress-container');
-            if (!container) return;
-
-            container.innerHTML = '';
-            currentStudioStories.forEach((_, i) => {
-                const seg = document.createElement('div');
-                seg.className = 'story-progress-seg';
-                seg.id = `story-prog-seg-${i}`;
-                if (i < activeStoryIndex) {
-                    seg.classList.add('completed');
-                }
-                const fill = document.createElement('div');
-                fill.className = 'story-progress-fill';
-                fill.id = `story-prog-fill-${i}`;
-                if (i < activeStoryIndex) {
-                    fill.style.width = '100%';
-                }
-                seg.appendChild(fill);
-                container.appendChild(seg);
-            });
-        }
-
-        function displayActiveStory() {
-            clearStoryTimer();
-            const story = currentStudioStories[activeStoryIndex];
-            if (!story) return closeStoryViewer();
-
-            // Update top progress bars
-            currentStudioStories.forEach((_, i) => {
-                const seg = document.getElementById(`story-prog-seg-${i}`);
-                const fill = document.getElementById(`story-prog-fill-${i}`);
-                if (seg && fill) {
-                    if (i < activeStoryIndex) {
-                        seg.classList.add('completed');
-                        fill.style.width = '100%';
-                    } else if (i === activeStoryIndex) {
-                        seg.classList.remove('completed');
-                        fill.style.width = '0%';
-                    } else {
-                        seg.classList.remove('completed');
-                        fill.style.width = '0%';
-                    }
-                }
-            });
-
-            // Metadata & Caption
-            const captionEl = document.getElementById('story-viewer-caption');
-            if (captionEl) captionEl.innerText = story.title;
-
-            const timeEl = document.getElementById('story-author-time');
-            if (timeEl) {
-                if (story.created_at) {
-                    try {
-                        const d = new Date(story.created_at);
-                        timeEl.innerText = isNaN(d.getTime()) ? 'Studio Live' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-                    } catch (e) {
-                        timeEl.innerText = 'Studio Live';
-                    }
-                } else {
-                    timeEl.innerText = 'Studio Live';
-                }
-            }
-
-            // WhatsApp action button
-            const actionLink = document.getElementById('story-action-link');
-            if (actionLink) {
-                if (story.link_url && story.link_url.trim()) {
-                    actionLink.href = story.link_url.trim();
-                } else {
-                    const defaultMsg = `Hello Ruba,\n\nI am inquiring about the Studio Moment: "${story.title}".`;
-                    actionLink.href = `https://wa.me/962790692555?text=${encodeURIComponent(defaultMsg)}`;
-                }
-            }
-
-            const imgEl = document.getElementById('story-viewer-img');
-            const videoEl = document.getElementById('story-viewer-video');
-            const muteBtn = document.getElementById('story-mute-btn');
-            const resolvedUrl = resolveImageUrl(story.media_url);
-            const isVid = isMediaVideo(story.media_url);
-
-            if (isVid) {
-                if (imgEl) imgEl.style.display = 'none';
-                if (videoEl) {
-                    videoEl.style.display = 'block';
-                    videoEl.src = resolvedUrl;
-                    videoEl.muted = isStoryMuted;
-                    videoEl.currentTime = 0;
-                    videoEl.play().catch(() => {});
-                    if (muteBtn) muteBtn.style.display = 'flex';
-
-                    videoEl.onloadedmetadata = () => {
-                        const dur = videoEl.duration;
-                        storyTotalDurationMs = (dur && !isNaN(dur) && isFinite(dur)) ? Math.max(dur * 1000, 3000) : 10000;
-                        runStoryProgress();
-                    };
-                    videoEl.onerror = () => {
-                        storyTotalDurationMs = 6000;
-                        runStoryProgress();
-                    };
-                }
-            } else {
-                if (videoEl) {
-                    videoEl.pause();
-                    videoEl.style.display = 'none';
-                    videoEl.src = '';
-                }
-                if (muteBtn) muteBtn.style.display = 'none';
-                if (imgEl) {
-                    imgEl.style.display = 'block';
-                    imgEl.src = resolvedUrl;
-                }
-                storyTotalDurationMs = 6000;
-                runStoryProgress();
-            }
-        }
-
-        function runStoryProgress() {
-            clearStoryTimer();
-            storyProgressMs = 0;
-            isStoryPaused = false;
-            const intervalStep = 50;
-
-            storyProgressInterval = setInterval(() => {
-                if (isStoryPaused) return;
-                storyProgressMs += intervalStep;
-                const pct = Math.min((storyProgressMs / storyTotalDurationMs) * 100, 100);
-
-                const fill = document.getElementById(`story-prog-fill-${activeStoryIndex}`);
-                if (fill) fill.style.width = pct + '%';
-
-                if (storyProgressMs >= storyTotalDurationMs) {
-                    clearStoryTimer();
-                    navigateStory(1);
-                }
-            }, intervalStep);
-        }
-
-        function clearStoryTimer() {
-            if (storyProgressInterval) {
-                clearInterval(storyProgressInterval);
-                storyProgressInterval = null;
-            }
-        }
-
-        function pauseStory() {
-            isStoryPaused = true;
-            const video = document.getElementById('story-viewer-video');
-            if (video && !video.paused) {
-                video.pause();
-            }
-        }
-
-        function resumeStory() {
-            isStoryPaused = false;
-            const video = document.getElementById('story-viewer-video');
-            if (video && video.paused && video.style.display !== 'none') {
-                video.play().catch(() => {});
-            }
-        }
-
-        function navigateStory(step) {
-            clearStoryTimer();
-            const nextIndex = activeStoryIndex + step;
-            if (nextIndex < 0) {
-                activeStoryIndex = 0;
-                displayActiveStory();
-            } else if (nextIndex >= currentStudioStories.length) {
-                closeStoryViewer();
-            } else {
-                activeStoryIndex = nextIndex;
-                displayActiveStory();
-            }
-        }
-
-        function toggleStoryMute() {
-            const video = document.getElementById('story-viewer-video');
-            const icon = document.getElementById('story-mute-icon');
-            if (!video) return;
-
-            isStoryMuted = !isStoryMuted;
-            video.muted = isStoryMuted;
-
-            if (icon) {
-                if (isStoryMuted) {
-                    icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
-                } else {
-                    icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>`;
-                }
-            }
-        }
-
-        // Global Keyboard Handler for Story Viewer
-        document.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('story-viewer-modal');
-            if (modal && modal.classList.contains('active')) {
-                if (e.key === 'Escape') closeStoryViewer();
-                if (e.key === 'ArrowRight') navigateStory(1);
-                if (e.key === 'ArrowLeft') navigateStory(-1);
-            }
-        });
-
-        // 3. DYNAMIC MODAL VIEWER WITH SECONDARY IMAGE THUMBNAILS
-        let activeImages = [];
-        function openArtworkModal(artwork) {
-            try {
-                if (!artwork) return;
-                const title = artwork.title || artwork.name || 'Bespoke Masterpiece';
-                const size = artwork.size || 'Custom Dimensions';
-                const price = artwork.price 
-                    ? (artwork.price.toString().toLowerCase().includes('jod') ? artwork.price : `${artwork.price} JOD`)
-                    : 'Available Upon Inquiry';
-                const status = artwork.status || 'Available Upon Inquiry';
-                const description = artwork.description || `${size} | Handcrafted multi-layered resin and pigment canvas engineered for contemporary architectural settings.`;
-                const mainImg = resolveImageUrl(artwork.image_url) || 'images/collection_golden_shadows.png';
-                const collection = artwork.category ? artwork.category.toUpperCase() : 'CONTEMPORARY';
-
-                // Gather all images (main + secondary)
-                activeImages = [mainImg];
-                if (artwork.secondary_images) {
-                    if (Array.isArray(artwork.secondary_images)) {
-                        activeImages = activeImages.concat(artwork.secondary_images.map(img => resolveImageUrl(img)));
-                    } else if (typeof artwork.secondary_images === 'string') {
-                        try {
-                            const parsed = JSON.parse(artwork.secondary_images);
-                            if (Array.isArray(parsed)) activeImages = activeImages.concat(parsed.map(img => resolveImageUrl(img)));
-                        } catch {}
-                    }
-                }
-
-                document.getElementById('modal-main-img').src = mainImg;
-                document.getElementById('modal-art-name').innerText = title;
-                document.getElementById('modal-art-size').innerText = size;
-                const priceBadge = document.getElementById('modal-art-price');
-                if (priceBadge) priceBadge.innerText = price;
-                const collBadge = document.getElementById('modal-art-collection');
-                if (collBadge) collBadge.innerText = collection;
-                document.getElementById('modal-art-status').innerText = status;
-                
-                const storyEl = document.getElementById('modal-art-story');
-                if (storyEl) storyEl.innerText = description;
-
-                // Thumbnail strip
-                const thumbsContainer = document.getElementById('modal-thumbnails');
-                if (thumbsContainer) {
-                    thumbsContainer.innerHTML = '';
-                    if (activeImages.length > 1) {
-                        activeImages.forEach((imgUrl, idx) => {
-                            const thumb = document.createElement('img');
-                            thumb.src = imgUrl;
-                            thumb.className = idx === 0 ? 'active' : '';
-                            thumb.onclick = () => {
-                                document.getElementById('modal-main-img').src = imgUrl;
-                                document.querySelectorAll('#modal-thumbnails img').forEach(t => t.classList.remove('active'));
-                                thumb.classList.add('active');
-                            };
-                            thumbsContainer.appendChild(thumb);
-                        });
-                    }
-                }
-
-                // WhatsApp acquisition message
-                const whatsappMsg = `Hello Studio Concierge,\n\nI am inquiring about acquiring the artwork: "${title}" (${size}).\n\nPlease advise on acquisition details, pricing (${price}), and worldwide insured freight.`;
-                document.getElementById('modal-inquiry-btn').href = `https://wa.me/962790692555?text=${encodeURIComponent(whatsappMsg)}`;
-
-                document.getElementById('artwork-modal').style.display = 'flex';
-                document.body.style.overflow = 'hidden';
-            } catch (modalErr) {
-                console.error('Error opening artwork modal:', modalErr);
-            }
-        }
-
-        // Backward compatibility
-        function openFeaturedModal(name, size, materials, year, edition, status, imgUrl) {
-            openArtworkModal({
-                name: name,
-                size: size,
-                image_url: imgUrl,
-                status: status,
-                description: `${materials} (${year})`
-            });
-        }
-
-        function closeModal() {
-            document.getElementById('artwork-modal').style.display = 'none';
-            document.body.style.overflow = '';
-        }
-
-        // Update file input label text
-        const photoInput = document.getElementById('inquiry-photo');
-        if (photoInput) {
-            photoInput.addEventListener('change', function (e) {
-                const file = e.target.files[0];
-                document.getElementById('file-label-text').innerText = file
-                    ? file.name
-                    : 'Select Image File';
-            });
-        }
-
-        // Submit Commission Inquiry
-        async function submitInquiry(event) {
-            event.preventDefault();
-
-            const name = document.getElementById('client-name').value.trim();
-            const email = document.getElementById('client-email').value.trim();
-            const country = document.getElementById('client-country').value.trim();
-            const details = document.getElementById('commission-details').value.trim();
-            const fileInput = document.getElementById('inquiry-photo');
-            const file = fileInput.files[0];
-
-            const submitBtn = document.getElementById('submit-inquiry-btn');
-            const originalText = submitBtn.innerText;
-            submitBtn.innerText = 'PROCESSING REQUEST...';
-            submitBtn.disabled = true;
-
-            try {
-                let imageUrl = '';
-
-                if (file) {
-                    const ext = file.name.split('.').pop();
-                    const filePath = `inquiries/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
-
-                    const { error: uploadError } = await db.storage
-                        .from('artworks')
-                        .upload(filePath, file, {
-                            cacheControl: '3600',
-                            upsert: false,
-                            contentType: file.type
-                        });
-
-                    if (uploadError) console.warn('Storage upload warning:', uploadError);
-
-                    const { data: urlData } = db.storage
-                        .from('artworks')
-                        .getPublicUrl(filePath);
-
-                    imageUrl = urlData?.publicUrl || '';
-                }
-
-                // 2. Log inquiry to Supabase inquiries database table
-                try {
-                    await db.from('inquiries').insert([{
-                        name: name,
-                        email: email,
-                        country: country,
-                        details: details,
-                        image_url: imageUrl || '',
-                        status: 'New Lead',
-                        created_at: new Date().toISOString()
-                    }]);
-                    console.log('[Inquiry] Lead successfully recorded in Supabase inquiries table.');
-                } catch (inqDbErr) {
-                    console.warn('[Inquiry] Database logging note:', inqDbErr);
-                }
-
-                let message = `Hello Ruba Art Studio,\n\nI am submitting a custom commission inquiry:\n\n`;
-                message += `• Client Name: ${name}\n`;
-                message += `• Country/Location: ${country}\n`;
-                message += `• Email: ${email}\n`;
-                message += `• Commission Specifications: ${details}\n`;
-                if (imageUrl) {
-                    message += `• Reference Attachment: ${imageUrl}\n`;
-                }
-
-                const whatsappUrl = `https://wa.me/962790692555?text=${encodeURIComponent(message)}`;
-                window.open(whatsappUrl, '_blank');
-
-                document.getElementById('client-name').value = '';
-                document.getElementById('client-email').value = '';
-                document.getElementById('client-country').value = '';
-                document.getElementById('commission-details').value = '';
-                fileInput.value = '';
-                document.getElementById('file-label-text').innerText = 'Select Image File';
-
-            } catch (err) {
-                console.error('Error submitting commission:', err);
-                alert('Inquiry submit note: ' + err.message);
-            } finally {
-                submitBtn.innerText = originalText;
-                submitBtn.disabled = false;
-            }
-        }
-    </script>
+  </dialog>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden><i data-icon="up"></i></button>
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="site.js"></script>
+  <script src="home.js"></script>
+  <script src="seasonal.js"></script>
 </body>
 </html>

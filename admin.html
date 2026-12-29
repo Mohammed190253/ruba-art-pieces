@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Supabase JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -43,7 +43,7 @@
     <!-- ── ADMIN DASHBOARD CONTAINER (HIDDEN UNTIL AUTH) ── -->
     <div id="admin-dashboard-container" style="display: none;">
         <!-- Premium Luxury Global Header -->
-        <header class="main-header">
+        <header class="main-header admin-topbar">
             <div class="container">
                 <div class="header-logo">
                     <a href="index.html">
@@ -55,7 +55,7 @@
                     <span id="admin-user-pill" style="font-size: 0.78rem; color: var(--accent-gold); letter-spacing: 1px; display: none; align-items: center; gap: 6px;"></span>
                     <a href="index.html" target="_blank">View Site ↗</a>
                     <a href="gallery.html" target="_blank">Collections ↗</a>
-                    <a href="#" onclick="logoutAdmin(); return false;" style="color: #e06c75;">Logout</a>
+                    <a href="#" onclick="logoutAdmin(); return false;" style="color: #B03A3A;">Logout</a>
                 </nav>
             </div>
         </header>
@@ -88,6 +88,9 @@
                 <button class="admin-tab-btn" id="tab-btn-inquiries" onclick="switchAdminTab('inquiries')">
                     <span>Inquiries & Leads</span>
                     <span class="tab-badge" id="leads-count-badge">0</span>
+                </button>
+                <button class="admin-tab-btn" id="tab-btn-seasonal" onclick="switchAdminTab('seasonal')">
+                    <span>Seasonal Theme</span>
                 </button>
                 <button class="admin-tab-btn" id="tab-btn-account" onclick="switchAdminTab('account')">
                     <span>Account Settings</span>
@@ -294,6 +297,22 @@
                 </div>
             </div>
 
+            <!-- ── TAB: SEASONAL THEME ── -->
+            <div class="admin-tab-pane" id="tab-pane-seasonal" style="display: none;">
+                <div class="season-card">
+                    <h2>Seasonal Theme</h2>
+                    <p class="season-note">Gentle falling snow on the public pages, for every visitor.</p>
+                    <label class="season-switch">
+                        <input type="checkbox" role="switch" id="snow-toggle" disabled>
+                        <span class="season-track" aria-hidden="true"></span>
+                        <span>Enable Snow Theme</span>
+                    </label>
+                    <p class="season-note" id="snow-current" aria-live="polite">Checking the current setting…</p>
+                    <button type="button" class="primary-btn" id="snow-save" onclick="saveSeasonalTheme()" disabled>Save Setting</button>
+                    <div id="snow-toast" class="hero-status-toast" role="status"></div>
+                </div>
+            </div>
+
             <!-- ── TAB: ABOUT THE STUDIO SETTINGS ── -->
             <div class="admin-tab-pane" id="tab-pane-about" style="display: none;">
                 <div class="admin-management-box">
@@ -329,7 +348,7 @@
                                     <textarea id="aboutDescription" rows="4" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 12px; font-family: var(--font-body); font-size: 0.88rem; resize: vertical;" placeholder="e.g. Every piece originates from an exploration of spatial equilibrium..." oninput="updateAboutPreview()"></textarea>
                                 </div>
 
-                                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; background: rgba(255,255,255,0.02); padding: 15px; border: 1px solid var(--border-subtle); border-radius: 4px; margin-bottom: 15px;">
+                                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; background: var(--bg-secondary); padding: 15px; border: 1px solid var(--border-subtle); border-radius: 3px; margin-bottom: 15px;">
                                     <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-gold); font-weight: 600;">Left Pillar (Craftsmanship)</span>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="aboutPillarTitle1">Pillar 1 Title</label>
@@ -337,11 +356,11 @@
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="aboutPillarDesc1">Pillar 1 Description</label>
-                                        <textarea id="aboutPillarDesc1" rows="2" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px; font-family: var(--font-body); font-size: 0.85rem;" placeholder="e.g. Uncompromising archival materials..." oninput="updateAboutPreview()"></textarea>
+                                        <textarea id="aboutPillarDesc1" rows="2" style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px; font-family: var(--font-body); font-size: 0.85rem;" placeholder="e.g. Uncompromising archival materials..." oninput="updateAboutPreview()"></textarea>
                                     </div>
                                 </div>
 
-                                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; background: rgba(255,255,255,0.02); padding: 15px; border: 1px solid var(--border-subtle); border-radius: 4px; margin-bottom: 15px;">
+                                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; background: var(--bg-secondary); padding: 15px; border: 1px solid var(--border-subtle); border-radius: 3px; margin-bottom: 15px;">
                                     <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-gold); font-weight: 600;">Right Pillar (Interior Harmony)</span>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="aboutPillarTitle2">Pillar 2 Title</label>
@@ -349,7 +368,7 @@
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="aboutPillarDesc2">Pillar 2 Description</label>
-                                        <textarea id="aboutPillarDesc2" rows="2" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px; font-family: var(--font-body); font-size: 0.85rem;" placeholder="e.g. Color palettes tailored specifically..." oninput="updateAboutPreview()"></textarea>
+                                        <textarea id="aboutPillarDesc2" rows="2" style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px; font-family: var(--font-body); font-size: 0.85rem;" placeholder="e.g. Color palettes tailored specifically..." oninput="updateAboutPreview()"></textarea>
                                     </div>
                                 </div>
 
@@ -379,7 +398,7 @@
                             </div>
                             <p style="color: var(--text-muted); font-size: 0.82rem;">Real-time preview of the About The Studio section on the homepage:</p>
                             
-                            <div style="position: relative; width: 100%; height: 260px; overflow: hidden; border-radius: 4px; border: 1px solid var(--border-subtle); margin: 15px 0; background: #08080A;">
+                            <div style="position: relative; width: 100%; height: 260px; overflow: hidden; border-radius: 3px; border: 1px solid var(--border-subtle); margin: 15px 0; background: var(--bg-soft);">
                                 <img id="aboutPreviewImg" src="images/artist_studio_atwork.png" alt="Studio Preview" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='images/artist_studio_atwork.png'">
                             </div>
 
@@ -437,7 +456,7 @@
                                 </div>
 
                                 <!-- Dynamic Media Preview -->
-                                <div id="story-preview-container" style="display: none; margin: 12px 0; text-align: center; background: #08080A; border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 10px;">
+                                <div id="story-preview-container" style="display: none; margin: 12px 0; text-align: center; background: var(--bg-secondary); border: 1px solid var(--border-gold); border-radius: 4px; padding: 10px;">
                                     <img id="story-img-preview" src="" style="max-height: 180px; max-width: 100%; border-radius: 6px; display: none;" alt="Preview">
                                     <video id="story-vid-preview" src="" controls muted playsinline style="max-height: 180px; max-width: 100%; border-radius: 6px; display: none;"></video>
                                     <div id="story-preview-size" style="font-size: 0.75rem; color: var(--accent-gold); margin-top: 6px;"></div>
@@ -706,12 +725,13 @@
         }
 
         function switchAdminTab(tabName) {
-            const tabs = ['artworks', 'hero', 'about', 'moments', 'inquiries', 'account'];
+            const tabs = ['artworks', 'hero', 'about', 'moments', 'inquiries', 'seasonal', 'account'];
             tabs.forEach(t => {
                 const pane = document.getElementById(`tab-pane-${t}`);
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (pane) pane.style.display = (t === tabName) ? 'block' : 'none';
                 if (btn) btn.classList.toggle('active', t === tabName);
+                if (btn && t === tabName && window.innerWidth <= 1024) btn.scrollIntoView({ inline: 'center', block: 'nearest' });
             });
 
             if (tabName === 'about') {
@@ -720,6 +740,8 @@
                 loadStudioStories();
             } else if (tabName === 'inquiries') {
                 loadInquiries();
+            } else if (tabName === 'seasonal') {
+                loadSeasonalTheme();
             } else if (tabName === 'account') {
                 loadAccountInfo();
             }
@@ -779,6 +801,57 @@
             loadHeroSettings();
             loadAboutSettings();
             loadInquiries();
+        }
+
+        // ─────────────────────────────────────────────
+        // SEASONAL THEME (site_settings: seasonal_theme)
+        // ─────────────────────────────────────────────
+        function showSnowState(on) {
+            document.getElementById('snow-toggle').checked = on;
+            document.getElementById('snow-current').textContent = `Snow is currently ${on ? 'ON' : 'OFF'} on the website.`;
+        }
+
+        function showSnowToast(type, message) {
+            const toast = document.getElementById('snow-toast');
+            toast.className = `hero-status-toast ${type}`;
+            toast.textContent = message;
+            toast.style.display = message ? 'block' : 'none';
+        }
+
+        async function loadSeasonalTheme() {
+            const toggle = document.getElementById('snow-toggle');
+            const save = document.getElementById('snow-save');
+            toggle.disabled = save.disabled = true;
+            showSnowToast('success', '');
+            try {
+                const { data, error } = await db.from('site_settings').select('value').eq('key', 'seasonal_theme').maybeSingle();
+                if (error) throw error;
+                showSnowState(data?.value?.snow === true);
+                toggle.disabled = save.disabled = false;
+            } catch (err) {
+                document.getElementById('snow-current').textContent = 'The current setting could not be loaded.';
+                showSnowToast('error', err.message);
+            }
+        }
+
+        async function saveSeasonalTheme() {
+            const on = document.getElementById('snow-toggle').checked;
+            const save = document.getElementById('snow-save');
+            save.disabled = true;
+            showSnowToast('success', '');
+            try {
+                const { data, error } = await db.from('site_settings')
+                    .upsert({ key: 'seasonal_theme', value: { snow: on }, updated_at: new Date().toISOString() }, { onConflict: 'key' })
+                    .select();
+                if (error) throw error;
+                if (!data || !data.length) throw new Error('Nothing was saved. Please log in again.');
+                showSnowState(on);
+                showSnowToast('success', `✓ Saved. Snow is now ${on ? 'ON' : 'OFF'} for all visitors.`);
+            } catch (err) {
+                showSnowToast('error', 'Could not save: ' + err.message);
+            } finally {
+                save.disabled = false;
+            }
         }
 
         async function logoutAdmin() {
@@ -843,7 +916,7 @@
 
             } catch (err) {
                 console.error('Error loading inquiries:', err);
-                container.innerHTML = `<p style='color:#e06c75; padding:20px;'>Error retrieving leads: ${err.message}</p>`;
+                container.innerHTML = `<p style='color:#B03A3A; padding:20px;'>Error retrieving leads: ${err.message}</p>`;
             }
         }
 
@@ -877,6 +950,8 @@
 
             container.innerHTML = '';
             filtered.forEach(inq => {
+                // Inquiry text comes from the public form, so show it as text, never as HTML
+                const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
                 const clientName = inq.name || 'Private Collector';
                 const clientEmail = inq.email || 'No email provided';
                 const clientCountry = inq.country || 'Location not specified';
@@ -884,7 +959,8 @@
                 const status = inq.status || 'New Lead';
                 const createdDate = inq.created_at ? new Date(inq.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'Recent';
                 const hasAttachment = Boolean(inq.image_url);
-                const resolvedAttachment = hasAttachment ? resolveImageUrl(inq.image_url) : '';
+                const resolvedAttachment = hasAttachment ? esc(resolveImageUrl(inq.image_url)) : '';
+                const safeId = String(inq.id).replace(/[^a-zA-Z0-9_-]/g, '');
 
                 const waMsg = `Hello ${clientName},\n\nThank you for reaching out to Ruba Art Pieces regarding your bespoke commission inquiry:\n"${clientDetails}"\n\nI would be delighted to assist you with material palettes, dimensions, and worldwide insured shipping.`;
                 const waLink = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
@@ -898,11 +974,11 @@
                 card.innerHTML = `
                     <div class="inquiry-meta-header">
                         <div class="inquiry-client-info">
-                            <h3>${clientName}</h3>
-                            <span class="inquiry-location">${clientCountry}</span>
+                            <h3>${esc(clientName)}</h3>
+                            <span class="inquiry-location">${esc(clientCountry)}</span>
                         </div>
                         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                            <span class="admin-badge ${badgeClass}">${status}</span>
+                            <span class="admin-badge ${badgeClass}">${esc(status)}</span>
                             <span class="inquiry-date">${createdDate}</span>
                         </div>
                     </div>
@@ -910,11 +986,11 @@
                     <div class="inquiry-body-grid">
                         <div>
                             <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">Commission Specifications:</p>
-                            <div class="inquiry-specs-box">${clientDetails}</div>
+                            <div class="inquiry-specs-box">${esc(clientDetails)}</div>
                             
                             <div style="margin-top: 14px; font-size: 0.85rem;">
                                 <span style="color:var(--text-muted);">Email:</span>
-                                <a href="mailto:${clientEmail}?subject=Ruba%20Art%20Pieces%20Commission%20Inquiry" style="color:var(--accent-gold); margin-left: 6px; text-decoration: underline;">${clientEmail}</a>
+                                <a href="mailto:${esc(clientEmail)}?subject=Ruba%20Art%20Pieces%20Commission%20Inquiry" style="color:var(--accent-gold); margin-left: 6px; text-decoration: underline;">${esc(clientEmail)}</a>
                             </div>
                         </div>
 
@@ -930,16 +1006,16 @@
 
                     <div class="inquiry-actions-bar">
                         <a href="${waLink}" target="_blank" class="primary-btn" style="padding: 8px 16px; font-size: 0.75rem;">Reply via WhatsApp</a>
-                        <a href="mailto:${clientEmail}?subject=Ruba%20Art%20Pieces%20Commission" class="secondary-btn" style="padding: 8px 16px; font-size: 0.75rem;">Send Email</a>
+                        <a href="mailto:${esc(clientEmail)}?subject=Ruba%20Art%20Pieces%20Commission" class="secondary-btn" style="padding: 8px 16px; font-size: 0.75rem;">Send Email</a>
                         
-                        <select style="background:var(--bg-primary); border:1px solid var(--border-subtle); color:var(--text-primary); padding:8px 12px; font-size:0.75rem; text-transform:uppercase; letter-spacing:1px;" onchange="updateInquiryStatus('${inq.id}', this.value)">
+                        <select style="background:var(--bg-primary); border:1px solid var(--border-subtle); color:var(--text-primary); padding:8px 12px; font-size:0.75rem; text-transform:uppercase; letter-spacing:1px;" onchange="updateInquiryStatus('${safeId}', this.value)">
                             <option value="" disabled selected>Change Status...</option>
                             <option value="New Lead">Mark: New Lead</option>
                             <option value="Contacted">Mark: Contacted</option>
                             <option value="Closed / Acquired">Mark: Closed</option>
                         </select>
 
-                        <button class="btn-delete" style="margin-left:auto;" onclick="deleteInquiry('${inq.id}')">Delete Lead</button>
+                        <button class="btn-delete" style="margin-left:auto;" onclick="deleteInquiry('${safeId}')">Delete Lead</button>
                     </div>
                 `;
                 container.appendChild(card);
@@ -1129,14 +1205,10 @@
 
                 categoriesList.innerHTML = '';
 
-                categories.forEach(cat => {
-                    const displayName = cat.name.charAt(0).toUpperCase() + cat.name.slice(1) + ' Collection';
+                fillCategoryDropdown(dropdown, categories);
 
-                    // Populate dropdown
-                    const opt = document.createElement('option');
-                    opt.value       = cat.name;
-                    opt.textContent = displayName;
-                    dropdown.appendChild(opt);
+                categories.forEach(cat => {
+                    const displayName = PRODUCT_TYPES[cat.name] || cat.name.charAt(0).toUpperCase() + cat.name.slice(1) + ' Collection';
 
                     // Populate table row
                     categoriesList.innerHTML += `
@@ -1152,7 +1224,7 @@
 
             } catch (err) {
                 console.error('Error loading categories:', err);
-                categoriesList.innerHTML = "<tr><td colspan='3' style='color:#d9534f;'>Error loading categories: " + err.message + "</td></tr>";
+                categoriesList.innerHTML = "<tr><td colspan='3' style='color:#B03A3A;'>Error loading categories: " + err.message + "</td></tr>";
             }
         }
 
@@ -1171,6 +1243,7 @@
 
                 if (error) throw error;
 
+                const { data: allCategories } = await db.from('categories').select('*');
                 list.innerHTML = '';
 
                 // Filter out any studio moments and hero showcase
@@ -1201,7 +1274,7 @@
                             <td><strong>${item.name}</strong></td>
                             <td>${item.price}</td>
                             <td>${item.size}</td>
-                            <td><span style="text-transform:uppercase;font-size:0.75rem;font-weight:600;letter-spacing:1px;">${item.category}</span></td>
+                            <td><select class="admin-type-select" aria-label="Category of this product" data-id="${item.id}" onchange="updateArtworkCategory(this)">${categoryOptions(allCategories || [], item.category)}</select></td>
                             <td><span class="admin-badge ${badgeClass}">${statusText}</span></td>
                             <td>
                                 <button class="btn-delete" onclick="deleteArtwork('${item.id}')">Delete</button>
@@ -1212,7 +1285,47 @@
 
             } catch (err) {
                 console.error('Error loading artworks:', err);
-                list.innerHTML = `<tr><td colspan='7' style='text-align:center;color:#d9534f;'>Error fetching data: ${err.message}</td></tr>`;
+                list.innerHTML = `<tr><td colspan='7' style='text-align:center;color:#B03A3A;'>Error fetching data: ${err.message}</td></tr>`;
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        // PRODUCT TYPES (Resin, Canvas, Side Lamps)
+        // ─────────────────────────────────────────────
+        const PRODUCT_TYPES = { resin: 'Resin', canvas: 'Canvas', 'side-lamps': 'Side Lamps' };
+
+        function categoryOptions(categories, selected) {
+            const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const option = (value, text) => `<option value="${esc(value)}"${value === selected ? ' selected' : ''}>${esc(text)}</option>`;
+            const types = Object.entries(PRODUCT_TYPES).map(([v, t]) => option(v, t)).join('');
+            const others = categories.filter(c => !PRODUCT_TYPES[c.name]).map(c => option(c.name, c.name)).join('');
+            return `<optgroup label="Product type">${types}</optgroup>` + (others ? `<optgroup label="Older collections">${others}</optgroup>` : '');
+        }
+
+        function fillCategoryDropdown(dropdown, categories) {
+            dropdown.innerHTML = '<option value="" disabled selected>Choose Resin, Canvas or Side Lamps</option>' + categoryOptions(categories, null);
+        }
+
+        // artworks.category must exist in the categories table, so create a product type the first time it is used
+        async function ensureCategory(name) {
+            if (!PRODUCT_TYPES[name]) return;
+            const { error } = await db.from('categories').insert([{ name }]);
+            if (error && error.code !== '23505') throw error; // 23505: it already exists
+        }
+
+        async function updateArtworkCategory(select) {
+            select.disabled = true;
+            try {
+                await ensureCategory(select.value);
+                const { error } = await db.from('artworks').update({ category: select.value }).eq('id', select.dataset.id);
+                if (error) throw error;
+                await loadCategories();
+            } catch (err) {
+                console.error('Error changing category:', err);
+                alert('Could not change the category: ' + err.message);
+                loadArtworks();
+            } finally {
+                select.disabled = false;
             }
         }
 
@@ -1365,6 +1478,8 @@
                     image_url: mainUrl,
                     secondary_images: secondaryUrls
                 };
+
+                await ensureCategory(category);
 
                 // Try insert with status & description
                 let { error: insertError } = await db
@@ -1767,25 +1882,25 @@
                     card.className = 'admin-moment-card';
 
                     // Expiry calculation
-                    let expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:var(--accent-gold); background:rgba(212,175,55,0.1); padding:2px 8px; border-radius:12px; margin-top:4px;">Permanent</span>`;
+                    let expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:var(--accent-gold-hover); background:var(--accent-gold-light); border:1px solid var(--border-gold); padding:2px 8px; border-radius:12px; margin-top:4px;">Permanent</span>`;
                     if (story.expires_at) {
                         const expDate = new Date(story.expires_at);
                         const isExpired = expDate < now;
                         if (isExpired) {
-                            expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:#d9534f; background:rgba(217,83,79,0.1); padding:2px 8px; border-radius:12px; margin-top:4px;">Expired</span>`;
+                            expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:#B03A3A; background:rgba(176,58,58,0.08); border:1px solid rgba(176,58,58,0.25); padding:2px 8px; border-radius:12px; margin-top:4px;">Expired</span>`;
                         } else {
                             const hoursLeft = Math.round((expDate - now) / (1000 * 3600));
-                            expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:#5cb85c; background:rgba(92,184,92,0.1); padding:2px 8px; border-radius:12px; margin-top:4px;">Active (${hoursLeft}h left)</span>`;
+                            expiryBadge = `<span style="display:inline-block; font-size:0.7rem; color:#2D6A4F; background:rgba(45,106,79,0.09); border:1px solid rgba(45,106,79,0.25); padding:2px 8px; border-radius:12px; margin-top:4px;">Active (${hoursLeft}h left)</span>`;
                         }
                     }
 
                     const source = story.source_table || 'studio_stories';
 
                     card.innerHTML = `
-                        <div style="position: relative; width: 100%; height: 160px; overflow: hidden; background: #08080A;">
+                        <div style="position: relative; width: 100%; height: 160px; overflow: hidden; background: var(--bg-soft);">
                             ${isVid 
                                 ? `<video src="${resolvedUrl}#t=0.5" style="width: 100%; height: 100%; object-fit: cover;" muted playsinline></video>
-                                   <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: var(--accent-gold); border: 1px solid var(--accent-gold); border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">▶</span>`
+                                   <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,0.94); color: var(--accent-gold); border: 1px solid var(--accent-gold); border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">▶</span>`
                                 : `<img src="${resolvedUrl}" style="width: 100%; height: 100%; object-fit: cover;" alt="${story.title}" onerror="this.src='images/artist_studio_atwork.png'">`
                             }
                         </div>
@@ -1804,7 +1919,7 @@
 
             } catch (err) {
                 console.error('Error loading studio stories:', err);
-                container.innerHTML = "<p style='color:#d9534f; padding: 20px;'>Error loading stories: " + err.message + "</p>";
+                container.innerHTML = "<p style='color:#B03A3A; padding: 20px;'>Error loading stories: " + err.message + "</p>";
             }
         }
 
