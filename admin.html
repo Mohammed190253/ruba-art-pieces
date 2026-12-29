@@ -1756,30 +1756,7 @@
                 } catch (dbErr) {
                     console.warn('Database error inserting to studio_stories:', dbErr);
                 }
-
-                // Fallback to studio_moments or artworks if studio_stories table is not yet migrated
-                if (!saved) {
-                    try {
-                        const { error: mErr } = await db.from('studio_moments').insert([{
-                            title: title,
-                            caption: linkUrl || 'Studio Story',
-                            image_url: mediaUrl
-                        }]);
-                        if (!mErr) saved = true;
-                    } catch (e) {}
-
-                    if (!saved) {
-                        const { error: artErr } = await db.from('artworks').insert([{
-                            name: title,
-                            price: linkUrl || 'Studio Story',
-                            size: 'Studio Story',
-                            category: 'studio-moments',
-                            image_url: mediaUrl,
-                            secondary_images: []
-                        }]);
-                        if (artErr) throw artErr;
-                    }
-                }
+                if (!saved) throw new Error('The story could not be saved to the database.');
 
                 alert('Success! Studio Moment / Story published immediately to the homepage.');
 
@@ -1827,26 +1804,6 @@
                         stories = storyData;
                     }
                 } catch (e) {}
-
-                // 2. Fallback check from studio_moments or artworks
-                if (stories.length === 0) {
-                    try {
-                        const { data: momData } = await db
-                            .from('studio_moments')
-                            .select('*')
-                            .order('created_at', { ascending: false });
-                        if (momData && momData.length > 0) {
-                            stories = momData.map(m => ({
-                                id: m.id,
-                                title: m.title || 'Studio Story',
-                                media_url: m.image_url,
-                                link_url: m.caption && m.caption.startsWith('http') ? m.caption : null,
-                                created_at: m.created_at,
-                                source_table: 'studio_moments'
-                            }));
-                        }
-                    } catch (e) {}
-                }
 
                 // 3. artworks table (category studio-moments)
                 if (stories.length === 0) {
@@ -2048,18 +2005,6 @@
                         .limit(1)
                         .maybeSingle();
 
-                    if (!artHero) {
-                        try {
-                            const { data: byId } = await db
-                                .from('artworks')
-                                .select('*')
-                                .eq('id', 'hero_main')
-                                .limit(1)
-                                .maybeSingle();
-                            if (byId) artHero = byId;
-                        } catch (e) {}
-                    }
-
                     if (artHero) {
                         let meta = {};
                         if (artHero.secondary_images) {
@@ -2248,85 +2193,7 @@
                     }
                 }
 
-                // 2. Fallback / Synchronize to artworks table with category = 'hero_showcase' / id = 'hero_main'
-                let savedToArtworks = false;
-                const artRecord = {
-                    name: heroPayload.headline,
-                    price: heroPayload.badgeTitle,
-                    size: heroPayload.badgeDesc,
-                    category: 'hero_showcase',
-                    image_url: heroPayload.imageUrl,
-                    description: heroPayload.description,
-                    secondary_images: [JSON.stringify(heroPayload)]
-                };
-
-                let targetId = null;
-                try {
-                    const { data: heroByCat } = await db
-                        .from('artworks')
-                        .select('id')
-                        .eq('category', 'hero_showcase')
-                        .limit(1)
-                        .maybeSingle();
-
-                    if (heroByCat?.id) targetId = heroByCat.id;
-                } catch (e) {}
-
-                if (!targetId) {
-                    try {
-                        const { data: heroById } = await db
-                            .from('artworks')
-                            .select('id')
-                            .eq('id', 'hero_main')
-                            .limit(1)
-                            .maybeSingle();
-
-                        if (heroById?.id) targetId = heroById.id;
-                    } catch (e) {}
-                }
-
-                if (targetId) {
-                    let { error: updateErr } = await db
-                        .from('artworks')
-                        .update(artRecord)
-                        .eq('id', targetId);
-
-                    // If secondary_images as array fails, fallback with string
-                    if (updateErr && updateErr.message && updateErr.message.includes('secondary_images')) {
-                        const fallbackRecord = { ...artRecord, secondary_images: JSON.stringify(heroPayload) };
-                        const res2 = await db.from('artworks').update(fallbackRecord).eq('id', targetId);
-                        updateErr = res2.error;
-                    }
-
-                    if (!updateErr) {
-                        savedToArtworks = true;
-                        console.log('[Hero] Successfully updated artworks record id:', targetId);
-                    } else {
-                        console.warn('[Hero] Error updating artworks record:', updateErr.message);
-                    }
-                } else {
-                    // Insert new record (try with id 'hero_main', fallback to auto-generated id)
-                    let insertErr = null;
-                    try {
-                        const resWithId = await db.from('artworks').insert([{ id: 'hero_main', ...artRecord }]);
-                        insertErr = resWithId.error;
-                    } catch (e) {
-                        insertErr = e;
-                    }
-
-                    if (insertErr) {
-                        const resAuto = await db.from('artworks').insert([artRecord]);
-                        if (!resAuto.error) {
-                            savedToArtworks = true;
-                            console.log('[Hero] Successfully inserted artworks record with auto id.');
-                        } else {
-                            console.warn('[Hero] Error inserting artworks record:', resAuto.error.message);
-                        }
-                    } else {
-                        savedToArtworks = true;
-                        console.log('[Hero] Successfully inserted artworks record with id "hero_main".');
-                    }
-                }
+                let savedToArtworks = false; // hero settings live in site_settings only
 
                 if (!savedToSettings && !savedToArtworks) {
                     throw new Error('Unable to persist settings to site_settings or artworks table. Please verify Supabase permissions.');
