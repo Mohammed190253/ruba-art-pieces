@@ -319,3 +319,10 @@ dialog[open]::backdrop { opacity: 1; }
 @media (min-width: 48.01rem) and (max-height: 30rem) {
   .hero { min-height: calc(100vh - var(--header)); min-height: calc(100svh - var(--header)); }
 }
+
+/* the photograph melts into the page; the title sits in the soft part, so it is dark */
+.hero { background: var(--bg); }
+.hero::after { inset: 0; background: linear-gradient(to top, var(--bg) 0, var(--bg) 11%, rgb(250 249 246 / .93) 18%, rgb(250 249 246 / .72) 26%, rgb(250 249 246 / .38) 35%, rgb(250 249 246 / .12) 43%, rgb(250 249 246 / 0) 50%); }
+.hero-title { color: var(--text); text-shadow: 0 0 18px var(--bg); padding-bottom: var(--s4); }
+.hero-intro { padding-top: var(--s4); }
+@media (max-width: 48rem) { .hero-title { padding-bottom: max(var(--s5), env(safe-area-inset-bottom)); } }
